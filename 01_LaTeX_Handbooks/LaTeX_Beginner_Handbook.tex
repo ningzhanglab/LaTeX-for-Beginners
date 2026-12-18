@@ -12,11 +12,15 @@
 
 % ---------- Page and typography ----------
 \usepackage[margin=0.88in]{geometry}
-\usepackage{microtype}
+\usepackage[nopatch=footnote]{microtype}
 \usepackage{parskip}
-\usepackage{tocloft}
-\setlength{\cftsecnumwidth}{3.6em}
-\setlength{\cftsubsecnumwidth}{4.6em}
+% Allow room for three-digit section numbers in the contents.
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \addvspace{.7em}\begingroup\bfseries
+  \@dottedtocline{1}{0em}{3.6em}{#1}{#2}\endgroup}
+\renewcommand*\l@subsection{\@dottedtocline{2}{3.6em}{4.6em}}
+\makeatother
 \setlength{\parindent}{0pt}
 
 % ---------- Mathematics ----------
@@ -29,7 +33,6 @@
 % ---------- Figures ----------
 \usepackage{graphicx}
 \usepackage{subcaption}
-\usepackage{pdflscape}
 
 % ---------- Lists ----------
 \usepackage{enumitem}
@@ -59,13 +62,12 @@
 \usepackage[round,authoryear]{natbib}
 \usepackage{float}
 \usepackage{placeins}
-\usepackage[hidelinks]{hyperref}
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
 \urlstyle{same}
 
 % ---------- Useful layout ----------
 \usepackage{setspace}
-\usepackage{lineno}
 
 % ---------- Custom commands used in examples ----------
 \newcommand{\E}{\mathbb{E}}
@@ -2541,18 +2543,17 @@ Length & Meaning \\
 \end{tabularx}
 \end{center}
 
-A common figure pattern is:
+Load \code{graphicx} and \code{subcaption}. Supply both image files or replace their names.
 
 \sourcehead
 \begin{lstlisting}
 \begin{figure}
   \centering
-  \includegraphics[width=0.8\textwidth]{main.pdf}
+  \includegraphics[width=0.8\textwidth]{overview.pdf}\par
+  \begin{subfigure}{0.48\textwidth}
+    \includegraphics[width=\linewidth]{panel_a.pdf}
+  \end{subfigure}
 \end{figure}
-
-\begin{subfigure}{0.48\textwidth}
-  \includegraphics[width=\linewidth]{panel_a.pdf}
-\end{subfigure}
 \end{lstlisting}
 
 \resulthead
@@ -2768,7 +2769,7 @@ This note wraps within a fixed-width box.
 
 \section{More natbib Citation Commands Worth Knowing}
 
-The first citation chapter covered \code{\textbackslash citet} and \code{\textbackslash citep}. These additional commands are useful when you need the pieces of a citation separately.
+Part 10 explains \code{\textbackslash citet} and \code{\textbackslash citep}. These additional commands are useful when you need the pieces of a citation separately.
 
 \begin{center}
 \begin{tabularx}{0.96\textwidth}{@{}lXX@{}}
@@ -3154,7 +3155,7 @@ A code block can have a caption, line numbers, a label, and a language.
   language=R,
   numbers=left,
   caption={Minimal data-cleaning example},
-  label={lst:cleaning}
+  label={lst:cleaning-demo}
 ]
 df <- subset(df, age >= 18)
 df$log_income <- log(df$income)
@@ -3295,14 +3296,7 @@ Figure 3
 \end{quote}
 
 
-Conceptually, these produce:
 
-\begin{quote}
-Figure 3\\
-Figure 3\\
-figure 3\\
-Figure 3
-\end{quote}
 
 \tip{For beginners, \code{Figure\string~\textbackslash ref\{...\}} is completely fine. Once your paper has many references, \code{cleveref} can reduce typing and prevent mistakes such as writing ``Table'' before a figure reference.}
 
@@ -3325,12 +3319,7 @@ tables 1--3
 \end{quote}
 
 
-Depending on the numbering, LaTeX can automatically produce text such as:
 
-\begin{quote}
-figures 2 and 3\\
-tables 1--3
-\end{quote}
 
 You do not have to manually decide whether to write ``Figure'' or ``Figures.''
 
@@ -3679,11 +3668,12 @@ If the table declares three columns, each row should normally contain two \code{
 \begin{lstlisting}
 \begin{tabular}{lcc}
 Variable & Mean & SD \\       % correct: 3 columns
-Income & 50.2 \\              % wrong: only 2 entries
+Income & 50.2 \\              % SD cell left empty
+Age & 39.7 & 11.3 & 500 \\    % too many entries
 \end{tabular}
 \end{lstlisting}
 
-The compiler may report \textbf{Extra alignment tab} or a confusing alignment error.
+The Income row can compile with a blank cell. The extra \code{\&} in the Age row can trigger \textbf{Extra alignment tab}. Remove the count or add a fourth column and heading.
 
 \subsection{Forgetting row endings}
 
@@ -4183,31 +4173,30 @@ Then in the paper:
 
 \sourcehead
 \begin{lstlisting}
-\begin{assumption}[Sampling]
-Observations are independently sampled from the population.
+\begin{assumption}[Sampling]\label{as:sampling}
+Each observation has the same finite mean $\mu$.
 \end{assumption}
 
 \begin{proposition}
-Under Assumption~1, the object of interest is identified.
+Under Assumption~\ref{as:sampling}, the sample mean is unbiased for $\mu$.
 \end{proposition}
 
 \begin{proof}
-The argument follows in three steps. First, ... Second, ...
-Finally, ...
+By linearity, the expected sample mean is $(\mu+\cdots+\mu)/n=\mu$.
 \end{proof}
 \end{lstlisting}
 
 \resulthead
-\begin{assumption}[Sampling]
-Observations are independently sampled from the population.
+\begin{assumption}[Sampling]\label{as:sampling}
+Each observation has the same finite mean $\mu$.
 \end{assumption}
 
 \begin{proposition}
-Under Assumption~1, the object of interest is identified.
+Under Assumption~\ref{as:sampling}, the sample mean is unbiased for $\mu$.
 \end{proposition}
 
 \begin{proof}
-The argument follows in three steps. First, ... Second, ... Finally, ...
+By linearity, the expected sample mean is $(\mu+\cdots+\mu)/n=\mu$.
 \end{proof}
 
 \warning{Do not manually type ``Assumption 1'' or ``Proposition 2.'' Automatic numbering prevents errors when you add or delete results.}
@@ -5436,6 +5425,8 @@ Continue here.
 
 \section{Minimal Research Paper Template}
 
+Add the two bibliography lines at the end only when your project has a citation and a matching \code{references.bib} file.
+
 \begin{lstlisting}
 \documentclass[11pt]{article}
 
@@ -5512,13 +5503,15 @@ and any notation needed to understand the table.
 \appendix
 \section{Additional Results}
 
-\bibliographystyle{plainnat}
-\bibliography{references}
+% \bibliographystyle{plainnat}
+% \bibliography{references}
 
 \end{document}
 \end{lstlisting}
 
 \section{Multi-File Paper Template}
+
+This is a project outline. Create a \code{sections} folder and a separate \code{.tex} file for each input below. Only the introduction is shown here. Supply \code{references.bib} with your cited entries, or omit both bibliography lines until you have a citation. For a working one-file paper with supporting files, use the Research Paper ZIP.
 
 \textbf{main.tex}
 

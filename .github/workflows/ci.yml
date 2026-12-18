@@ -37,7 +37,19 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: pip install -r requirements.txt
       - run: python3 scripts/prepare_site.py
+      - run: python3 scripts/check_course.py
       - run: mkdocs build --strict
+      - name: Check course layouts in Chrome
+        if: github.event_name == 'pull_request'
+        run: |
+          pip install playwright
+          python3 scripts/check_pages.py
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          name: latex-page-previews
+          path: previews/
+          if-no-files-found: warn
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

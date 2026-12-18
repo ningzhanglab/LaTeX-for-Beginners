@@ -20,8 +20,6 @@
 \usepackage{enumitem}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\usepackage{titlesec}
-\usepackage{fancyhdr}
 
 % ---------- Handbook typography ----------
 \setlength{\parindent}{0pt}
@@ -29,17 +27,12 @@
 \setlist{nosep,leftmargin=*}
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.08}
-\titleformat{\section}{\large\bfseries}{\thesection.}{0.55em}{}
-\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.55em}{}
-\titlespacing*{\section}{0pt}{8pt}{4pt}
-\titlespacing*{\subsection}{0pt}{6pt}{2pt}
-
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{LaTeX Quick Lookup}
-\rhead{Preamble \& Setup}
-\cfoot{\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
+% Use the standard article hooks for compact headings and running titles.
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-8pt}{4pt}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-6pt}{2pt}{\normalsize\bfseries}}
+\def\@oddhead{LaTeX Quick Lookup\hfil Preamble \& Setup}
+\makeatother
 
 % ---------- Code appearance ----------
 \definecolor{codegray}{RGB}{246,246,246}
@@ -198,7 +191,7 @@ For most quantitative or technical homework, start here. It is intentionally sma
 \date{\today}
 
 \begin{document}
-% Your content begins here.
+\maketitle
 \end{document}
 \end{lstlisting}
 
@@ -276,7 +269,7 @@ For most problem sets and research papers, \texttt{article} is usually the simpl
 % }
 \end{lstlisting}
 
-\tip{If an instructor or journal specifies margins, set them once here. Do not manually push text with repeated \texttt{\\hspace} or \texttt{\\vspace}.}
+\tip{If an instructor or journal specifies margins, set them once here. Do not manually push text with repeated \texttt{\textbackslash hspace} or \texttt{\textbackslash vspace}.}
 
 \subsection{Useful geometry patterns}
 
@@ -428,7 +421,7 @@ Once the math packages are loaded, ordinary quantitative notation becomes straig
 
 \begin{lstlisting}
 \[
-\E[Y \mid X=x], \qquad
+\mathbb{E}[Y \mid X=x], \qquad
 \bm{\beta} = (\beta_1,\ldots,\beta_K)', \qquad
 A \in \mathbb{R}^{n\times k}.
 \]
@@ -548,7 +541,7 @@ Recommended label prefixes:
 \bottomrule
 \end{tabular}
 
-\tip{Put \texttt{\\label\{...\}} immediately after \texttt{\\caption\{...\}} in figures and tables.}
+\tip{Put \texttt{\textbackslash label\{...\}} immediately after \texttt{\textbackslash caption\{...\}} in figures and tables.}
 
 \subsection{A complete equation-reference example}
 
@@ -634,7 +627,7 @@ Figure\~\textbackslash ref\{fig:main\} & You supply the word ``Figure'' yourself
 % \usepackage{threeparttable}% table notes
 \end{lstlisting}
 
-\why{Regression and summary-statistics tables are common in quantitative research papers. \texttt{booktabs} gives clean \texttt{\\toprule}, \texttt{\\midrule}, and \texttt{\\bottomrule}.}
+\why{Regression and summary-statistics tables are common in quantitative research papers. \texttt{booktabs} gives clean \texttt{\textbackslash toprule}, \texttt{\textbackslash midrule}, and \texttt{\textbackslash bottomrule}.}
 
 \subsection{Decimal alignment with siunitx}
 

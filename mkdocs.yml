@@ -1,4 +1,4 @@
-site_name: LaTeX for Beginners
+site_name: LaTeX for Academic Writing
 site_description: A beginner-friendly LaTeX handbook, cheat sheet, and template collection for students, researchers, and academic writers.
 site_url: https://ningzhanglab.github.io/LaTeX-for-Beginners/
 repo_url: https://github.com/ningzhanglab/LaTeX-for-Beginners
@@ -15,15 +15,15 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: deep orange
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: deep orange
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
@@ -41,15 +41,25 @@ theme:
 
 nav:
   - Home: index.md
-  - Setup: setup.md
-  - Learn:
+  - Getting Started:
+      - See your first PDF: first-document.md
+      - Write a paragraph: write-a-paragraph.md
+      - Read an equation: read-an-equation.md
+      - Read a research table: read-a-table.md
+      - Put a figure in your paper: insert-a-figure.md
+      - Cite a paper: cite-a-paper.md
+      - Review and share your work: review-your-paper.md
+  - Go Deeper:
+      - Study by topic: go-deeper.md
       - Handbook contents: learn/index.md
       - One-week learning path: learn/path.md
+  - Resources:
+      - Find a resource: resources.md
+      - Templates: templates.md
+      - Cheat sheet: cheatsheet.md
       - Troubleshooting: learn/troubleshooting.md
-  - Cheat Sheet: cheatsheet.md
-  - Templates: templates.md
-  - Downloads: downloads.md
-  - About:
+      - Setup: setup.md
+      - Downloads: downloads.md
       - FAQ: about/faq.md
       - License: about/license.md
       - Contributing: about/contributing.md

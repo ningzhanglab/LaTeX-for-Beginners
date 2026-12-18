@@ -5,6 +5,8 @@ You do not need to read the whole handbook. This path gets you from nothing to a
 !!! tip "The one habit that matters"
     Compile after **every small change**. When something breaks, you will know exactly which change caused it.
 
+[See your first PDF](../first-document.md) before choosing an editor. This practice plan is optional.
+
 ## Day 1 — Get a working setup
 
 **Goal:** compile a document and see a PDF.
@@ -61,7 +63,7 @@ You do not need to read the whole handbook. This path gets you from nothing to a
 
 1. Open the [Research paper template](../templates.md) and its `references.bib`.
 2. Add one entry of your own and cite it with `\citet{...}` and `\citep{...}`.
-3. Compile twice if a citation shows `?`.
+3. Use the [full BibTeX build](troubleshooting.md#bibliography) if a citation shows `?`.
 
 **Handbook:** Part 10, *Cross-References, Footnotes, Links, and Citations*.
 

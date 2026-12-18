@@ -1,13 +1,13 @@
 # Downloads
 
-Every file is built from the repository, so these are always the latest versions. Use the **PDF** to read and the **.tex** to edit.
+Choose a complete ZIP to edit a template. Paper requires the bundled figure and bibliography. Use the **PDF** to read and the **.tex** to edit.
 
 ## Handbooks and reference
 
 | Material | PDF | Source |
 |---|---|---|
 | Installation test (1 page) | [PDF](files/00_Start_Here/LaTeX_Installation_Test.pdf) | [.tex](files/00_Start_Here/LaTeX_Installation_Test.tex) |
-| Beginner Handbook (110 pp.) | [PDF](files/01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.pdf) | [.tex](files/01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.tex) |
+| Beginner Handbook (109 pp.) | [PDF](files/01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.pdf) | [.tex](files/01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.tex) |
 | Preamble and Setup Guide (22 pp.) | [PDF](files/01_LaTeX_Handbooks/LaTeX_Preamble_and_Setup_Guide.pdf) | [.tex](files/01_LaTeX_Handbooks/LaTeX_Preamble_and_Setup_Guide.tex) |
 | Paper-Writing Cheat Sheet (12 pp.) | [PDF](files/02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.pdf) | [.tex](files/02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.tex) |
 

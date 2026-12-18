@@ -185,3 +185,24 @@ More detail is in the [Setup Guide](../setup.md).
 ### Still stuck?
 
 Compile the [installation test](../files/00_Start_Here/LaTeX_Installation_Test.tex). If that works, the problem is in your document. If it fails, the problem is in your setup. Overleaf is a good fallback while you sort out a local install.
+
+## Bibliography {#bibliography}
+
+If you see a question mark where a citation belongs, look for the exact key in references.bib. Use [the complete Paper ZIP](../files/templates/paper.zip). In the folder with main.tex, a full manual build runs these commands in sequence.
+
+~~~bash
+pdflatex main.tex
+bibtex main
+pdflatex main.tex
+pdflatex main.tex
+~~~
+
+BibTeX reads the requested keys and prepares the bibliography. The last passes insert it and resolve references. Check the first error in the log if a command fails. [Return to the citation](../cite-a-paper.md).
+
+## A picture is missing
+
+Compare the exact folder, filename, capitalization and extension with the path inside `\includegraphics`. The Paper ZIP expects `figures/example_figure.pdf`. Restore the whole project in a fresh folder if necessary. [Follow the figure example](../insert-a-figure.md).
+
+## The old title is still visible
+
+Check that you edited the file being built. Then look for a missing brace above the first error. [Compare the two author lines](../first-document.md).

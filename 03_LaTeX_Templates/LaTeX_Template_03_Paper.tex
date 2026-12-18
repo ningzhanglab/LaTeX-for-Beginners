@@ -89,7 +89,7 @@ Write a concise abstract here. A typical research abstract briefly states the re
 
 Explain the research question, why it matters, what you do, what you find, and how the paper contributes to the literature.
 
-A citation can look like \citet{example2020} or \citep{example2020}.
+Using a fictional reference, a citation can look like \citet{example2020} or \citep{example2020}.
 % \citet{} produces a textual citation, e.g. Example (2020)
 % \citep{} produces a parenthetical citation, e.g. (Example, 2020)
 
@@ -127,7 +127,7 @@ Refer back to it as \cref{eq:baseline}.
 % Delete this block if your paper is purely empirical.
 % ------------------------------------------------------------
 \begin{assumption}\label{as:exogeneity}       % Numbered automatically: Assumption 1
-    $\E[\varepsilon_i \mid x_i, z_i] = 0$ for all $i$.
+    $\E[\varepsilon_i \mid x_i, z_i] = 0$. For $w_i=(1,x_i,z_i')'$, the matrix $\E[w_i w_i']$ exists and is nonsingular.
 \end{assumption}
 
 \begin{proposition}\label{prop:identification} % Numbered automatically: Proposition 1
@@ -135,7 +135,7 @@ Refer back to it as \cref{eq:baseline}.
 \end{proposition}
 
 \begin{proof}                                  % Provided by amsthm; ends with a square
-    Take conditional expectations of \cref{eq:baseline} given $(x_i, z_i)$ and apply \cref{as:exogeneity}.
+    By \cref{as:exogeneity}, the conditional mean is $\alpha + \beta x_i + \gamma' z_i$. If two coefficient vectors gave the same mean, their difference $d$ would satisfy $w_i'd=0$ almost surely. Hence $\E[w_i w_i']d=0$, which implies $d=0$.
 \end{proof}
 
 % ============================================================

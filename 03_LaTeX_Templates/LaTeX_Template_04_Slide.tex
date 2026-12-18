@@ -155,8 +155,8 @@ A generic relationship can be written as
 
 \begin{itemize}
   \item Put alignment marker \texttt{\&} before the equality sign.
-  \item Use \texttt{\\} to start the next aligned line.
-  \item Use \texttt{\qquad} for a clean horizontal separation inside math.
+  \item Use \texttt{\string\\} to start the next aligned line.
+  \item Use \texttt{\string\qquad} for a clean horizontal separation inside math.
 \end{itemize}
 \end{frame}
 
@@ -347,6 +347,7 @@ Do not show ten robustness tables in the main talk. Summarize the pattern and mo
 % Slides after \appendix are usually backup slides.
 % appendixnumberbeamer prevents them from changing the main slide count.
 % ============================================================
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
 \appendix
 \section{Appendix}
 
@@ -373,7 +374,7 @@ The first-order condition is
 \]
 \end{frame}
 
-\begin{frame}{References}
+\begin{frame}{References (fictional examples)}
 \footnotesize
 \begin{thebibliography}{9}
 \bibitem{author2024}

@@ -22,3 +22,9 @@ pip install -r requirements.txt
 python3 scripts/prepare_site.py
 mkdocs build --strict
 ```
+
+## Course checks
+
+Run `python3 scripts/check_course.py --compile` after preparing the site to compile all four ZIPs in fresh directories and compare their extracted text to the reading copies. This comparison ignores dates and normalizes a legacy bullet encoding. Inspect the PDF layout separately.
+
+After the strict build, `python3 scripts/check_pages.py` uses Playwright and a local Chrome installation. Review images are written to `previews/`. PR checks attach them as an artifact without publishing the site.

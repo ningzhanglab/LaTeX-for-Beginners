@@ -25,3 +25,7 @@ docs/assets/thumbs/
 docs/setup.md
 docs/learn/index.md
 docs/about/contributing.md
+
+# Local course checks
+/previews/
+__pycache__/
