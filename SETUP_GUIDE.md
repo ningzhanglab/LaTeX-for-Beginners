@@ -41,12 +41,12 @@ Use this route if:
 
 1. Go to <https://www.overleaf.com/>.
 2. Create an account.
-3. Download this repository as a ZIP from GitHub.
+3. Download the repository ZIP for local use. For Overleaf, choose the individual template ZIP from the course website.
 4. In Overleaf, choose **New Project → Upload Project**.
-5. Upload a LaTeX project ZIP, or upload one `.tex` template to a blank project.
+5. Upload the individual template ZIP. A single source file works only for self-contained templates.
 6. Click **Recompile**.
 
-Try the homework template first.
+Start with Minimal. For Paper, use a complete project ZIP including the bibliography and figures folder.
 
 ### Advantage
 

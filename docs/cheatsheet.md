@@ -7,6 +7,8 @@ Quick lookup for the commands you will use most. The full 12-page PDF is below t
 [:material-file-code: Source (.tex)](files/02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.tex){ .md-button }
 </div>
 
+[Text](write-a-paragraph.md) · [Equations](read-an-equation.md) · [Tables](read-a-table.md) · [Figures](insert-a-figure.md) · [Citations](cite-a-paper.md)
+
 ## Commands to learn first
 
 | Command | What it does | Result |

@@ -1,0 +1,44 @@
+---
+title: Cite a paper
+hide:
+  - toc
+  - navigation
+---
+
+[LaTeX for Academic Writing](index.md) / [Getting Started](index.md#getting-started) / 6 of 7
+
+# Cite a paper
+
+In the [Paper PDF](files/03_LaTeX_Templates/LaTeX_Template_03_Paper.pdf), the Introduction shows two ways to cite the same fictional paper.
+
+> Example (2020)
+>
+> (Example, 2020)
+
+## Follow one reference
+
+Open [the complete project](files/templates/paper.zip). In main.tex, find
+
+~~~latex
+Using a fictional reference, a citation can look like \citet{example2020} or \citep{example2020}.
+~~~
+
+The first command puts the author in the sentence. The second puts the entire citation in parentheses. Both use the same key, `example2020`. Find it just after `@article{` in references.bib. This is a teaching placeholder. Never use it as evidence.
+
+## Try it yourself
+
+Replace the sentence with `See \citet{example2020} for an illustration.` Rebuild. You should see **See Example (2020) for an illustration.** Find the matching entry in References.
+
+For a real paper, check the authors, title, publication and year against the original. Add a new entry with its own key before changing the citation.
+
+**Still seeing a question mark?** Match the key exactly and check that references.bib is beside main.tex. Use a full build with BibTeX. A local option from the unzipped folder is `latexmk -pdf main.tex`. [See the manual sequence](learn/troubleshooting.md#bibliography).
+
+Save both files with the project. The PDF is a reading copy.
+
+---
+
+[Review and share your work →](review-your-paper.md)
+
+Previous · [Put a figure in your paper](insert-a-figure.md)
+
+[Go Deeper · BibTeX and citations](go-deeper.md#citations) · [Troubleshooting](learn/troubleshooting.md)

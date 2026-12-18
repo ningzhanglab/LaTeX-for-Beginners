@@ -1,4 +1,6 @@
 \documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 
 % ============================================================
 % LaTeX for Research Papers — Extended Quick Writing Reference
@@ -9,19 +11,16 @@
 \usepackage[landscape,margin=0.42in,includefoot]{geometry}
 \usepackage{multicol}
 \usepackage{amsmath,amssymb,amsthm,mathtools,bm}
-\usepackage{booktabs,threeparttable,tabularx,array,multirow}
+\usepackage{booktabs,threeparttable,tabularx,array}
 \usepackage{graphicx,subcaption}
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
-\usepackage{microtype}
+\usepackage[nopatch=footnote]{microtype}
 \usepackage{listings}
 \usepackage{float}
-\usepackage{fancyhdr}
 \usepackage{setspace}
-\usepackage{pdflscape}
 \usepackage{placeins}
-\usepackage{adjustbox}
 \usepackage{siunitx}
 \usepackage{url}
 
@@ -68,12 +67,9 @@
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\good}[1]{\textbf{#1}}
 
-\pagestyle{fancy}
-\fancyhf{}
-\lfoot{LaTeX for Research Papers --- Extended Quick Writing Reference}
-\rfoot{\thepage}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
+\makeatletter
+\def\@oddfoot{LaTeX for Research Papers --- Extended Quick Writing Reference\hfil\thepage}
+\makeatother
 
 \begin{document}
 
@@ -991,7 +987,7 @@ Many journals provide their own bibliography style. If so, replace \code{plainna
 
 \begin{lstlisting}
 @article{smith2026,
-  author  = {Smith, Jane and Lee, John},
+  author  = {Smith, Jane},
   title   = {Article Title},
   journal = {Journal Name},
   year    = {2026},
@@ -1844,7 +1840,9 @@ Try, in this order:
 Avoid solving every float problem with \code{[H]}.
 
 % ============================================================
-\topichead{78. Full copy-ready paper skeleton}
+\topichead{78. Multi-file paper skeleton}
+
+Create one \code{.tex} file per input in \code{sections/} and add \code{references.bib}.
 % ============================================================
 
 \begin{lstlisting}

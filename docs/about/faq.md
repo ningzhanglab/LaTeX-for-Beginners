@@ -4,6 +4,10 @@
 
 Use **Overleaf** if you are new, use a managed computer, or collaborate online. Install locally (VS Code + LaTeX Workshop + TinyTeX) if you want files on your own machine and a version-controlled workflow. You can switch later; the `.tex` files are the same.
 
+## Can I just look at the result?
+
+Yes. [Read the first example](../first-document.md) and compare the two PDF excerpts. To edit later, keep the entire project folder.
+
 ## Do I need Git or GitHub?
 
 No. Download the files as a ZIP, or use the **Downloads** page. Learn Git later if your research workflow benefits from it.
@@ -14,7 +18,7 @@ All templates here use **pdfLaTeX**. Choose XeLaTeX or LuaLaTeX only when you ne
 
 ## Why does my reference or citation show `??` or `?`?
 
-LaTeX needs more than one pass to resolve references. Compile again. If it persists, check that the label or citation key exists and is spelled identically. See [Troubleshooting](../learn/troubleshooting.md).
+LaTeX needs more than one pass to resolve references. Compile again. For citations check the key and run the [BibTeX build](../learn/troubleshooting.md#bibliography). See [Troubleshooting](../learn/troubleshooting.md).
 
 ## BibTeX or biblatex?
 

@@ -55,6 +55,7 @@ def make_zips():
     for key, (stem, extras) in TEMPLATES.items():
         with zipfile.ZipFile(out / f"{key}.zip", "w", zipfile.ZIP_DEFLATED) as z:
             z.write(tdir / f"{stem}.tex", "main.tex")
+            z.write(ROOT / "LICENSE", "LICENSE")
             for e in extras:
                 z.write(tdir / e, e)
 
@@ -91,7 +92,7 @@ def make_setup():
     text = (ROOT / "SETUP_GUIDE.md").read_text()
     # The site gives the page its own title; drop the first H1 and the Markdown-for-Beginners aside is kept.
     text = re.sub(r"\A# .*\n", "", text, count=1)
-    text = text.replace("Download this repository as a ZIP from GitHub.",
+    text = text.replace("Download the repository ZIP for local use. For Overleaf, choose the individual template ZIP from the course website.",
                         "Download a template from the [Templates](templates.md) page (each one has an *Open in Overleaf* button).")
     (DOCS / "setup.md").write_text("# Setup Guide\n" + CHOOSER + text)
 
@@ -110,7 +111,7 @@ PART_BLURBS = {
     11: "Reusable patterns for real papers: title page, abstract, notation, theorems, results sections, tables from software.",
     12: "Appendices, splitting a paper into files, custom commands, draft notes, safe file names.",
     13: "The beginner error map and a step-by-step way to find what broke.",
-    14: "Three complete starter documents: problem set, research paper, multi-file paper.",
+    14: "Problem set, research paper and a multi-file skeleton requiring separate section files.",
     15: "Fast lookup tables, a ten-point pre-submission check, and a first-week plan.",
 }
 

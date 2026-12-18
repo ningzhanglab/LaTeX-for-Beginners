@@ -1,18 +1,28 @@
-# LaTeX for Beginners
+# LaTeX for Academic Writing
 
-**Website:** <https://ningzhanglab.github.io/LaTeX-for-Beginners/>
+Turn a seminar draft into a paper with a title, a table, a figure and references.
 
-**A beginner-friendly LaTeX handbook, command reference, and template collection** for students, researchers, and academic writers. You can start without Git or programming experience.
+**[See your first PDF →](docs/first-document.md)**
 
-## Start here
+Read the example here without an account or installation. If you want to edit, work in a copy.
 
-1. **Choose how to write LaTeX.** [Overleaf](https://www.overleaf.com/) is simplest if you want to begin in a browser. For local editing, use VS Code + LaTeX Workshop + a TeX distribution. LyX is an option if you prefer visual editing. See the [setup guide](SETUP_GUIDE.md).
-2. **Test your installation.** Open [LaTeX_Installation_Test.tex](00_Start_Here/LaTeX_Installation_Test.tex) and compile it, or compare with the [reference PDF](00_Start_Here/LaTeX_Installation_Test.pdf).
-3. **Read the beginner handbook.** [Open PDF](01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.pdf) · [Editable TeX source](01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.tex).
-4. **Keep a quick reference nearby.** [Paper-Writing Cheat Sheet](02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.pdf).
-5. **Copy a working template.** Select one below, copy its `.tex` file to your own project, edit it, and compile.
+[![Minimal PDF showing My First LaTeX Document with Your Name beneath it](docs/assets/course/title.png)](03_LaTeX_Templates/LaTeX_Template_01_Minimal.pdf)
 
-## Contents
+Change `Your Name` in the author line and rebuild. The name changes directly below the title.
+
+## Getting Started
+
+[Title](docs/first-document.md) · [Text](docs/write-a-paragraph.md) · [Equation](docs/read-an-equation.md) · [Table](docs/read-a-table.md) · [Figure from Python](docs/insert-a-figure.md) · [Citation](docs/cite-a-paper.md) · [Review](docs/review-your-paper.md)
+
+## Go Deeper
+
+[Study by topic](docs/go-deeper.md) or read the [complete handbook](01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.pdf). The [one-week path](docs/learn/path.md) is optional.
+
+## Resources
+
+[Website](https://ningzhanglab.github.io/LaTeX-for-Beginners/) · [Fix an error](docs/learn/troubleshooting.md) · [Setup](SETUP_GUIDE.md) · [Test PDF](00_Start_Here/LaTeX_Installation_Test.pdf) · [Cheat sheet](02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.pdf)
+
+On GitHub, use **Code → Download ZIP** and unzip once. For Paper, copy the entire `03_LaTeX_Templates` folder including `references.bib` and `figures/example_figure.pdf`. The single .tex file is insufficient.
 
 | Section | Files | Best use |
 |---|---|---|
