@@ -9,7 +9,7 @@ hide:
 
 # Read an equation
 
-Suppose you want to explain a simple regression in a seminar paper. In the [Minimal PDF](files/03_LaTeX_Templates/LaTeX_Template_01_Minimal.pdf), find **A Simple Equation**. The displayed equation reads
+Suppose you want to explain a simple regression in a seminar paper. In the [Minimal PDF](../03_LaTeX_Templates/LaTeX_Template_01_Minimal.pdf), find **A Simple Equation**. The displayed equation reads
 
 > yᵢ = α + βxᵢ + εᵢ.　(1)
 

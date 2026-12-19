@@ -180,15 +180,15 @@ Symptoms: `spawn latexmk ENOENT` or `latexmk: command not found`. Try these in o
 4. Check `pdflatex --version` and `latexmk --version`.
 5. Confirm TinyTeX is installed (in R, `tinytex::tinytex_root()`).
 
-More detail is in the [Setup Guide](../setup.md).
+More detail is in the [Setup Guide](../../SETUP_GUIDE.md).
 
 ### Still stuck?
 
-Compile the [installation test](../files/00_Start_Here/LaTeX_Installation_Test.tex). If that works, the problem is in your document. If it fails, the problem is in your setup. Overleaf is a good fallback while you sort out a local install.
+Compile the [installation test](../../00_Start_Here/LaTeX_Installation_Test.tex). If that works, the problem is in your document. If it fails, the problem is in your setup. Overleaf is a good fallback while you sort out a local install.
 
 ## Bibliography {#bibliography}
 
-If you see a question mark where a citation belongs, look for the exact key in references.bib. Use [the complete Paper ZIP](../files/templates/paper.zip). In the folder with main.tex, a full manual build runs these commands in sequence.
+If you see a question mark where a citation belongs, look for the exact key in references.bib. Use [the complete Paper ZIP](https://ningzhanglab.github.io/LaTeX-for-Beginners/files/templates/paper.zip). In the folder with main.tex, a full manual build runs these commands in sequence.
 
 ~~~bash
 pdflatex main.tex

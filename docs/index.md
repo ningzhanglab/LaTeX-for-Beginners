@@ -22,7 +22,7 @@ Read here. No account or installation needed.
 
 **Minimal template** · PDF excerpt
 
-[![My First LaTeX Document, with Your Name underneath](assets/course/title.png)](files/03_LaTeX_Templates/LaTeX_Template_01_Minimal.pdf)
+[![My First LaTeX Document, with Your Name underneath](assets/course/title.png)](../03_LaTeX_Templates/LaTeX_Template_01_Minimal.pdf)
 
 The title comes first. Your name goes directly below it.
 
@@ -52,6 +52,6 @@ Work through the handbook or jump to a task, from aligning equations to managing
 
 ## Resources
 
-[Templates](templates.md) · [Cheat sheet](cheatsheet.md) · [Fix an error](learn/troubleshooting.md) · [Setup](setup.md) · [Downloads](downloads.md) · [FAQ](about/faq.md)
+[Templates](templates.md) · [Cheat sheet](cheatsheet.md) · [Fix an error](learn/troubleshooting.md) · [Setup](../SETUP_GUIDE.md) · [Downloads](downloads.md) · [FAQ](about/faq.md)
 
 For reading notes, see the [Markdown companion](https://github.com/ningzhanglab/Markdown-for-Beginners).

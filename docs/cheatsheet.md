@@ -3,8 +3,8 @@
 Quick lookup for the commands you will use most. The full 12-page PDF is below the tables. Use the search box (top of the page) to find a command.
 
 <div class="actions" markdown>
-[:material-download: Download the PDF](files/02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.pdf){ .md-button .md-button--primary }
-[:material-file-code: Source (.tex)](files/02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.tex){ .md-button }
+[:material-download: Download the PDF](../02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.pdf){ .md-button .md-button--primary }
+[:material-file-code: Source (.tex)](../02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.tex){ .md-button }
 </div>
 
 [Text](write-a-paragraph.md) · [Equations](read-an-equation.md) · [Tables](read-a-table.md) · [Figures](insert-a-figure.md) · [Citations](cite-a-paper.md)
