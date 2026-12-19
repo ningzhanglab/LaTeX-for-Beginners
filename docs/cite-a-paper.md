@@ -9,7 +9,7 @@ hide:
 
 # Cite a paper
 
-In the [Paper PDF](files/03_LaTeX_Templates/LaTeX_Template_03_Paper.pdf), the Introduction shows two ways to cite the same fictional paper.
+In the [Paper PDF](../03_LaTeX_Templates/LaTeX_Template_03_Paper.pdf), the Introduction shows two ways to cite the same fictional paper.
 
 > Example (2020)
 >
@@ -17,7 +17,7 @@ In the [Paper PDF](files/03_LaTeX_Templates/LaTeX_Template_03_Paper.pdf), the In
 
 ## Follow one reference
 
-Open [the complete project](files/templates/paper.zip). In main.tex, find
+Open [the complete project](https://ningzhanglab.github.io/LaTeX-for-Beginners/files/templates/paper.zip). In main.tex, find
 
 ~~~latex
 Using a fictional reference, a citation can look like \citet{example2020} or \citep{example2020}.

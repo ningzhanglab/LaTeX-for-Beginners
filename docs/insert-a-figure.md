@@ -13,15 +13,17 @@ Coming from Python? You can start here. [See how a source file becomes a PDF](fi
 
 ## Start with a working figure
 
-[Open the paper PDF](files/03_LaTeX_Templates/LaTeX_Template_03_Paper.pdf) and find **Figure 1**. The horizontal axis says Period. The vertical axis says Estimate.
+[Open the paper PDF](../03_LaTeX_Templates/LaTeX_Template_03_Paper.pdf) and find **Figure 1**. The horizontal axis says Period. The vertical axis says Estimate.
 
 ![Example plot of estimates rising across periods. This is the original template figure.](assets/course/estimate.png)
 
-To follow along, unpack the [complete Paper ZIP](files/templates/paper.zip) into a new folder. Keep main.tex, references.bib and the figures folder together. Compile main.tex unchanged first.
+To follow along, unpack the [complete Paper ZIP](https://ningzhanglab.github.io/LaTeX-for-Beginners/files/templates/paper.zip) into a new folder. Keep main.tex, references.bib and the figures folder together. Compile main.tex unchanged first.
 
 **No Python files?** Find `figures/example_figure.pdf` in Results. Change only `\caption{Main Result}` to `\caption{Estimates by period}`. Compile again and look for the same graph with a new caption. Stop here or read the example below. The country caption belongs to a different graph.
 
 ## When you have the country graph and its notes
+
+[Read the Python export lesson](https://ningzhanglab.github.io/Python-for-Beginners/lessons/03-viz/04-saving-figures.html) or save the [chart PDF](https://ningzhanglab.github.io/Python-for-Beginners/downloads/outputs/income-life-2007.pdf) and [matching notes](https://ningzhanglab.github.io/Python-for-Beginners/downloads/outputs/income-life-2007-notes.txt) together. For redistribution, check the figure permissions separately from the underlying data.
 
 Open `income-life-2007.pdf` and `income-life-2007-notes.txt`. Check that they describe the same 2007 sample of 142 countries. If only the graph arrived, retrieve its matching notes from the Python export. Leave the source and units unverified until you have them.
 

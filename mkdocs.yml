@@ -1,3 +1,6 @@
+hooks:
+  - scripts/course_links.py
+
 site_name: LaTeX for Academic Writing
 site_description: A beginner-friendly LaTeX handbook, cheat sheet, and template collection for students, researchers, and academic writers.
 site_url: https://ningzhanglab.github.io/LaTeX-for-Beginners/

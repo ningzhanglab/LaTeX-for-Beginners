@@ -32,6 +32,8 @@ In this 2007 sample, countries with higher GDP per person tended to have longer 
 1. **Read the source change.** In a copy of the country report, change only the results sentence. In GitHub Desktop, look at Changes before committing. For a saved commit, open History and select that version. Without Desktop, compare the three sentences above. Check the year, unit of observation and claim.
 2. **Open the rebuilt PDF.** Find the same sentence and compare it with the graph and caption. Search for unresolved question marks, check references and inspect page breaks. A text comparison cannot tell you whether a figure was cropped.
 
+[Review the proposed sentence in GitHub for Research](https://github.com/ningzhanglab/Github-for-Beginners/blob/main/lessons/07-work-with-ai.md#review-a-research-claim). This separate example uses the same chart. If you are offline, compare the three versions above.
+
 ## Try it yourself
 
 Ask for a second edit of this public example.

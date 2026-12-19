@@ -11,8 +11,8 @@ You do not need to read the whole handbook. This path gets you from nothing to a
 
 **Goal:** compile a document and see a PDF.
 
-1. Pick a route on the [Setup](../setup.md) page. Overleaf is the fastest.
-2. Compile the [installation test](../files/00_Start_Here/LaTeX_Installation_Test.tex).
+1. Pick a route on the [Setup](../../SETUP_GUIDE.md) page. Overleaf is the fastest.
+2. Compile the [installation test](../../00_Start_Here/LaTeX_Installation_Test.tex).
 3. Change the sentence and compile again.
 
 **Handbook:** Part 1, *Start Here: How LaTeX Works*.

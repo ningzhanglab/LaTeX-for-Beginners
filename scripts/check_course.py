@@ -30,7 +30,28 @@ def check_downloads(compile_projects):
                     assert pdf_text(Path(folder) / "main.pdf") == pdf_text(root / (stem + ".pdf")), key
             print(key, "passed")
 
+def check_repository_links():
+    # A successful site build can mask links to ignored inputs on GitHub.
+    generated = {"setup.md", "learn/index.md", "about/contributing.md"}
+    for page in DOCS.rglob("*.md"):
+        relative = page.relative_to(DOCS).as_posix()
+        if relative in generated:
+            continue
+        text = page.read_text()
+        for link in re.findall(r'\]\(([^)\s]+)\)|href="([^"]+)"', text):
+            target = (link[0] or link[1]).split("#")[0]
+            if not target or target.startswith(("https:", "http:", "mailto:")):
+                continue
+            path = (page.parent / target).resolve()
+            assert path.is_file(), (page, target)
+            if path.is_relative_to(DOCS):
+                dest = path.relative_to(DOCS).as_posix()
+                assert dest not in generated and not dest.startswith(("files/", "assets/thumbs/")), (page, target)
+    assert not re.search(r"`+\d+(?:–\d+)?[,. ]", (DOCS / "go-deeper.md").read_text())
+
+
 def check_lessons():
+    check_repository_links()
     for fn in DOCS.rglob("*.md"):
         for link in re.findall(r'\]\(([^)\s]+)\)', fn.read_text()):
             if link.startswith(("#", "https:", "http:", "mailto:")):
