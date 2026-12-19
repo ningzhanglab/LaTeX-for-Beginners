@@ -31,7 +31,6 @@ theme:
         icon: material/weather-sunny
         name: Switch to light mode
   features:
-    - navigation.instant
     - navigation.tabs
     - navigation.top
     - navigation.footer
@@ -68,6 +67,8 @@ nav:
       - Contributing: about/contributing.md
       - Changelog: about/changelog.md
 
+extra_javascript:
+  - assets/textbook.js
 extra_css:
   - stylesheets/extra.css
 
