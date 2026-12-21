@@ -5,7 +5,7 @@ hide:
   - navigation
 ---
 
-[LaTeX for Academic Writing](index.md) / [Getting Started](index.md#getting-started) / 2 of 7
+[LaTeX for Academic Writing](index.md) / [Learn](learn/index.md) / Beginner 2 of 9
 
 # Write a paragraph
 
@@ -34,13 +34,33 @@ The word in braces becomes the heading. LaTeX supplies the number. The blank lin
 
 ## Part of a sentence disappeared?
 
-A percent sign starts a comment. To print “5% of respondents” in a different example, write `5\% of respondents`. Compile again and check the words after the number.
+A percent sign starts a comment. Type the response sentence without the backslash and add a second sentence:
+
+```latex
+--8<-- "examples/percent-trap/main.tex"
+```
+
+The file compiles without an error. The page reads:
+
+![The page reads: We invited 80 students. Of these, 48 replied (60Two follow-up emails were sent.](assets/examples/percent-trap.png){ .result }
+
+Everything after `%` on that line was ignored. Write `60\%`. **Compiling successfully does not mean the page says what you meant.**
+
+Other characters need the same care:
+
+| To print | Type |
+|---|---|
+| `%` | `\%` |
+| `&` | `\&` |
+| `_` | `\_` |
+| `#` | `\#` |
+| `$` | `\$` |
 
 Save your edited copy. You have a question and a sample description without claiming a result.
 
 ---
 
-[Read an equation →](read-an-equation.md)
+[Fix your first error →](learn/first-error.md)
 
 Previous · [See your first PDF](first-document.md)
 

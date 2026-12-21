@@ -5,7 +5,7 @@ hide:
   - navigation
 ---
 
-[LaTeX for Academic Writing](index.md) / [Getting Started](index.md#getting-started) / 6 of 7
+[LaTeX for Academic Writing](index.md) / [Learn](learn/index.md) / Beginner 8 of 9
 
 # Cite a paper
 
@@ -31,14 +31,19 @@ Replace the sentence with `See \citet{example2020} for an illustration.` Rebuild
 
 For a real paper, check the authors, title, publication and year against the original. Add a new entry with its own key before changing the citation.
 
-**Still seeing a question mark?** Match the key exactly and check that references.bib is beside main.tex. Use a full build with BibTeX. A local option from the unzipped folder is `latexmk -pdf main.tex`. [See the manual sequence](learn/troubleshooting.md#bibliography).
+**Still seeing a question mark?** The log then says:
 
-Save both files with the project. The PDF is a reading copy.
+```text
+LaTeX Warning: Citation `smith2099' on page 1 undefined on input line 3.
+```
+ Match the key exactly and check that references.bib is beside main.tex. Use a full build with BibTeX. A local option from the unzipped folder is `latexmk -pdf main.tex`. [See the manual sequence](learn/troubleshooting.md#bibliography).
+
+Save both files with the project. For styles, DOIs and checking a source, see [Manage a bibliography](learn/bibliography.md). The PDF is a reading copy.
 
 ---
 
 [Review and share your work →](review-your-paper.md)
 
-Previous · [Put a figure in your paper](insert-a-figure.md)
+Previous · [Number and refer](learn/cross-references.md)
 
 [Go Deeper · BibTeX and citations](go-deeper.md#citations) · [Troubleshooting](learn/troubleshooting.md)

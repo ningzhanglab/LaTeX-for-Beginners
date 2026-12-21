@@ -11,20 +11,25 @@ hide:
 
 # LaTeX for Academic Writing
 
-Put your name on a seminar paper. See how two lines of text become the title and author on the page.
+Read a `.tex` file beside the page it produces. Change a sentence, add a figure and compile a short report.
 
-[See your first PDF →](first-document.md){ .md-button .md-button--primary }
+[Start learning →](learn/index.md){ .md-button .md-button--primary }
+
+[Quick start](first-document.md) · [Browse topics](topics/index.md) · [Cheat sheet](cheatsheet.md)
 
 Read here. No account or installation needed.
 
 </div>
 <div class="course-sheet" markdown="block">
 
-**Minimal template** · PDF excerpt
+**Source and page**
 
-[![My First LaTeX Document, with Your Name underneath](assets/course/title.png)](../03_LaTeX_Templates/LaTeX_Template_01_Minimal.pdf)
+<pre><code>\section{Sample}
+We invited 80 students. Of these, 52 replied (65\%).</code></pre>
 
-The title comes first. Your name goes directly below it.
+![The compiled page: a heading numbered 1 Sample above the sentence with 65%](assets/examples/first-document.png)
+
+`\section{Sample}` made the numbered heading. `\%` printed the percent sign.
 
 </div>
 </div>
@@ -34,24 +39,32 @@ The title comes first. Your name goes directly below it.
 
 ## Getting Started
 
-Read a paragraph, an equation and a table. Add a figure and check what the paper says about it.
+Is LaTeX for you? Use it when a paper, problem set or talk has equations, numbered tables and figures, or many references. You type a plain text file and **compile** it into a PDF.
 
-[Coming from Python? Put your figure in the paper](insert-a-figure.md)
+You need an editor that can compile: [Overleaf](https://www.overleaf.com/) in a browser (account and connection required) or a TeX installation on your computer. Reading this course needs neither.
+
+[Set up LaTeX](../SETUP_GUIDE.md) · [Write your first short report](examples/short-report.md)
 
 </div>
 <div markdown="block">
 
+## Common problems
+
+- [Undefined control sequence](learn/troubleshooting.md#undefined-control-sequence)
+- [Two figures side by side](learn/side-by-side-figures.md)
+- [A citation shows `?`](learn/troubleshooting.md#citation-undefined)
+- [Part of a sentence disappeared](learn/troubleshooting.md#missing-text)
+- [Figure file not found](learn/troubleshooting.md#file-not-found)
+
+</div>
+</div>
+
 ## Go Deeper
 
-Work through the handbook or jump to a task, from aligning equations to managing a bibliography.
-
-[Find a chapter](go-deeper.md)
-
-</div>
-</div>
+[Intermediate and advanced lessons](learn/index.md#intermediate) · [Work through the handbook](go-deeper.md) · [Look up a command](reference/commands.md)
 
 ## Resources
 
-[Templates](templates.md) · [Cheat sheet](cheatsheet.md) · [Fix an error](learn/troubleshooting.md) · [Setup](../SETUP_GUIDE.md) · [Downloads](downloads.md) · [FAQ](about/faq.md)
+[Examples](examples/index.md) · [Templates](templates.md) · [Cheat sheet](cheatsheet.md) · [Fix an error](learn/troubleshooting.md) · [Setup](../SETUP_GUIDE.md) · [Downloads](downloads.md) · [FAQ](about/faq.md)
 
-For reading notes, see the [Markdown companion](https://github.com/ningzhanglab/Markdown-for-Beginners).
+Check what an assistant wrote for you: [Review and share your work](review-your-paper.md). For reading notes, see the [Markdown companion](https://github.com/ningzhanglab/Markdown-for-Beginners).

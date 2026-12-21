@@ -5,7 +5,7 @@ hide:
   - navigation
 ---
 
-[LaTeX for Academic Writing](index.md) / [Getting Started](index.md#getting-started) / 7 of 7
+[LaTeX for Academic Writing](index.md) / [Learn](learn/index.md) / Beginner 9 of 9
 
 # Review and share your work
 
@@ -42,13 +42,31 @@ Ask for a second edit of this public example.
 
 If a suggestion alters the evidence, keep the verified sentence. If you have only the PDF, ask for the editable project before attempting to change the source.
 
+## Compare the text with the table
+
+This draft compiles without any error. Something in it is still wrong. The data are fictional.
+
+```latex
+Overall, 52 of 80 students replied (65\%).
+
+\begin{tabular}{lrr}
+  Group & Invited & Replied \\
+  A     & 40      & 26      \\
+  B     & 40      & 22      \\
+\end{tabular}
+```
+
+??? question "Check your reading"
+
+    The table adds to 48 replies out of 80, which is 60%. The sentence says 52 and 65%. Find out which file is current before changing either number, then check the unit (students), the sample (all 80 invited) and the share again. LaTeX cannot find this kind of mistake.
+
 Keep the project folder and reviewed PDF together. Record the change locally if you want a version history. Share only material you have permission to distribute. A local commit does not require uploading your files.
 
 You can stop here. You now have a way to review both the wording and the page.
 
 ---
 
-[Explore the handbook →](go-deeper.md)
+[Write a short report →](examples/short-report.md)
 
 Previous · [Cite a paper](cite-a-paper.md)
 

@@ -1,0 +1,179 @@
+{
+ "about/changelog/index.html": [
+  "changelog",
+  "2026-10-31"
+ ],
+ "about/contributing/index.html": [
+  "contributing",
+  "editing-rules",
+  "checking-your-work",
+  "course-checks"
+ ],
+ "about/faq/index.html": [
+  "faq",
+  "should-i-use-overleaf-or-install-latex-on-my-computer",
+  "can-i-just-look-at-the-result",
+  "do-i-need-git-or-github",
+  "which-engine-should-i-use-pdflatex-xelatex-or-lualatex",
+  "why-does-my-reference-or-citation-show-or",
+  "bibtex-or-biblatex",
+  "why-did-my-figure-or-table-move",
+  "can-i-use-these-templates-for-my-own-paper-or-class",
+  "where-do-i-report-a-mistake"
+ ],
+ "about/license/index.html": [
+  "license",
+  "example-notice"
+ ],
+ "cheatsheet/index.html": [
+  "cheat-sheet",
+  "commands-to-learn-first",
+  "special-characters",
+  "math-spacing",
+  "rules-of-thumb",
+  "the-full-pdf"
+ ],
+ "cite-a-paper/index.html": [
+  "cite-a-paper",
+  "follow-one-reference",
+  "try-it-yourself"
+ ],
+ "downloads/index.html": [
+  "downloads",
+  "handbooks-and-reference",
+  "templates"
+ ],
+ "first-document/index.html": [
+  "find-your-name-in-the-source-see-it-on-the-page",
+  "read-a-complete-example",
+  "change-one-line-at-a-time",
+  "try-it-yourself",
+  "still-seeing-the-original-name"
+ ],
+ "go-deeper/index.html": [
+  "learn-to-write-a-paper-independently",
+  "structure",
+  "math",
+  "layout",
+  "references",
+  "tables",
+  "citations",
+  "projects",
+  "checks"
+ ],
+ "index.html": [
+  "latex-for-academic-writing",
+  "getting-started",
+  "go-deeper",
+  "resources"
+ ],
+ "insert-a-figure/index.html": [
+  "put-a-figure-in-your-paper",
+  "start-with-a-working-figure",
+  "when-you-have-the-country-graph-and-its-notes",
+  "check-the-notes-separately"
+ ],
+ "learn/index.html": [
+  "learn-latex"
+ ],
+ "learn/path/index.html": [
+  "a-one-week-learning-path",
+  "day-1-get-a-working-setup",
+  "day-2-write-text",
+  "day-3-write-math",
+  "day-4-homework",
+  "day-5-tables-and-figures",
+  "day-6-citations-and-references",
+  "day-7-put-it-together",
+  "after-the-first-week",
+  "before-you-submit-ten-checks"
+ ],
+ "learn/troubleshooting/index.html": [
+  "troubleshooting",
+  "find-your-error",
+  "how-to-debug-step-by-step",
+  "common-mistakes-and-their-fixes",
+  "habits-that-prevent-problems",
+  "setup-problems",
+  "a-package-is-missing",
+  "vs-code-cannot-find-latex",
+  "still-stuck",
+  "bibliography",
+  "a-picture-is-missing",
+  "the-old-title-is-still-visible"
+ ],
+ "read-a-table/index.html": [
+  "read-a-research-table",
+  "read-across-one-row",
+  "try-it-yourself"
+ ],
+ "read-an-equation/index.html": [
+  "read-an-equation",
+  "try-it-yourself"
+ ],
+ "resources/index.html": [
+  "find-what-you-need"
+ ],
+ "review-your-paper/index.html": [
+  "review-and-share-your-work",
+  "check-two-different-things",
+  "try-it-yourself"
+ ],
+ "setup/index.html": [
+  "setup-guide",
+  "1-understand-the-pieces-first",
+  "2-route-a-overleaf-no-local-setup",
+  "steps",
+  "advantage",
+  "limitation",
+  "3-route-b-lyx-visual-latex-editing",
+  "step-1-install-a-tex-distribution-first",
+  "step-2-install-lyx",
+  "step-3-run-the-built-in-tutorial",
+  "step-4-test-pdf-output",
+  "can-lyx-use-tinytex",
+  "lyx-or-vs-code",
+  "4-route-c-vs-code-latex-workshop-tinytex",
+  "step-1-install-vs-code",
+  "step-2-install-latex-workshop",
+  "5-install-tinytex",
+  "route-1-install-through-r-easiest-for-many-beginners",
+  "route-2-macos-without-r",
+  "route-3-linux-without-r",
+  "route-4-windows-without-r",
+  "6-verify-the-installation",
+  "7-compile-your-first-file-in-vs-code",
+  "8-then-test-a-real-template",
+  "9-missing-latex-packages",
+  "10-tinytex-maintenance",
+  "11-if-vs-code-cannot-find-tinytex",
+  "12-should-i-install-mactextex-livemiktex-instead",
+  "tinytex",
+  "mactex",
+  "tex-live",
+  "miktex",
+  "13-vs-code-quality-of-life-setup",
+  "14-rstudio-tinytex",
+  "15-github-is-optional-at-first",
+  "beginner-level",
+  "next-level",
+  "later",
+  "16-public-repository-safety",
+  "17-setup-decision-tree",
+  "18-five-minute-sanity-checklist",
+  "official-setup-links"
+ ],
+ "templates/index.html": [
+  "templates",
+  "minimal",
+  "homework",
+  "paper",
+  "slides",
+  "which-engine"
+ ],
+ "write-a-paragraph/index.html": [
+  "write-a-paragraph",
+  "find-the-words-on-the-page",
+  "part-of-a-sentence-disappeared"
+ ]
+}

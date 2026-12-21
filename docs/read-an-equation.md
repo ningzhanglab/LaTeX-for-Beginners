@@ -5,7 +5,7 @@ hide:
   - navigation
 ---
 
-[LaTeX for Academic Writing](index.md) / [Getting Started](index.md#getting-started) / 3 of 7
+[LaTeX for Academic Writing](index.md) / [Learn](learn/index.md) / Beginner 4 of 9
 
 # Read an equation
 
@@ -29,12 +29,12 @@ Replace `x_i` with `z_i` in the displayed equation only. After compiling, look f
 
 If the editor reports *Missing $ inserted*, check for a subscript in ordinary prose. In a sentence, write `$z_i$`. Inside the equation environment the math setting is already active.
 
-You can stop once you can match each symbol to its source.
+You can stop once you can match each symbol to its source. To line up several steps of a derivation, continue with [Align equations](learn/align-equations.md).
 
 ---
 
 [Read a research table →](read-a-table.md)
 
-Previous · [Write a paragraph](write-a-paragraph.md)
+Previous · [Fix your first error](learn/first-error.md)
 
 [Go Deeper · Math and alignment](go-deeper.md#math) · [Troubleshooting](learn/troubleshooting.md)

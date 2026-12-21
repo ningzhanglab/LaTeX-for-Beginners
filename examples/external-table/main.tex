@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.16}
+\begin{document}
+Table~\ref{tab:replies} is read from \texttt{results.csv}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Replies by group (fictional data)}
+  \label{tab:replies}
+  \pgfplotstabletypeset[
+    col sep=comma,
+    columns/group/.style={string type, column name=Group},
+    columns/invited/.style={column name=Invited},
+    columns/replied/.style={column name=Replied},
+    every head row/.style={before row=\toprule, after row=\midrule},
+    every last row/.style={after row=\bottomrule},
+  ]{results.csv}
+\end{table}
+\end{document}

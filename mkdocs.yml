@@ -43,25 +43,65 @@ theme:
 
 nav:
   - Home: index.md
-  - Getting Started:
-      - See your first PDF: first-document.md
-      - Write a paragraph: write-a-paragraph.md
-      - Read an equation: read-an-equation.md
-      - Read a research table: read-a-table.md
-      - Put a figure in your paper: insert-a-figure.md
-      - Cite a paper: cite-a-paper.md
-      - Review and share your work: review-your-paper.md
-  - Go Deeper:
-      - Study by topic: go-deeper.md
-      - Handbook contents: learn/index.md
-      - One-week learning path: learn/path.md
-  - Resources:
+  - Learn:
+      - Choose a path: learn/index.md
+      - Beginner:
+          - See your first PDF: first-document.md
+          - Write a paragraph: write-a-paragraph.md
+          - Fix your first error: learn/first-error.md
+          - Read an equation: read-an-equation.md
+          - Read a research table: read-a-table.md
+          - Put a figure in your paper: insert-a-figure.md
+          - Number and refer: learn/cross-references.md
+          - Cite a paper: cite-a-paper.md
+          - Review and share your work: review-your-paper.md
+      - Intermediate:
+          - Two figures side by side: learn/side-by-side-figures.md
+          - Where figures and tables go: learn/float-placement.md
+          - Align equations: learn/align-equations.md
+          - Tables from a data file: learn/tables-from-software.md
+          - Manage a bibliography: learn/bibliography.md
+          - Split a paper into files: learn/split-files.md
+      - Advanced:
+          - Classes, packages and conflicts: learn/packages.md
+          - Define your own commands: learn/macros.md
+          - Long equations and tables: learn/long-content.md
+          - biblatex and Biber: learn/biblatex.md
+          - Slides with Beamer: learn/beamer.md
+          - Prepare for a journal: learn/journal-formats.md
+          - Reproducible builds: learn/reproducible-builds.md
+      - Go Deeper: go-deeper.md
+      - One-week plan: learn/path.md
+      - Handbook:
+          - Part 1: learn/part-01.md
+          - Part 2: learn/part-02.md
+          - Part 3: learn/part-03.md
+          - Part 4: learn/part-04.md
+          - Part 5: learn/part-05.md
+          - Part 6: learn/part-06.md
+          - Part 7: learn/part-07.md
+          - Part 8: learn/part-08.md
+          - Part 9: learn/part-09.md
+          - Part 10: learn/part-10.md
+          - Part 11: learn/part-11.md
+          - Part 12: learn/part-12.md
+          - Part 13: learn/part-13.md
+          - Part 14: learn/part-14.md
+          - Part 15: learn/part-15.md
+  - Topics: topics/index.md
+  - Reference:
       - Find a resource: resources.md
-      - Templates: templates.md
       - Cheat sheet: cheatsheet.md
-      - Troubleshooting: learn/troubleshooting.md
+      - Commands A–Z: reference/commands.md
+      - Common errors: learn/troubleshooting.md
+      - Glossary: reference/glossary.md
       - Setup: setup.md
       - Downloads: downloads.md
+  - Examples:
+      - All examples: examples/index.md
+      - Short report: examples/short-report.md
+      - Templates: templates.md
+  - About:
       - FAQ: about/faq.md
       - License: about/license.md
       - Contributing: about/contributing.md
@@ -69,6 +109,7 @@ nav:
 
 extra_javascript:
   - assets/textbook.js
+  - assets/course.js
 extra_css:
   - stylesheets/extra.css
 
@@ -85,6 +126,11 @@ markdown_extensions:
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.arithmatex:
+      generic: true
   - pymdownx.highlight:
       anchor_linenums: false
   - pymdownx.inlinehilite

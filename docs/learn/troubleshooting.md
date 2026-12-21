@@ -1,23 +1,288 @@
 # Troubleshooting
 
-Most LaTeX problems are small typos. Use the table to find your symptom, then read the fix below it.
+Find the message from your log, then follow its check and fix. Keep a copy of your file before large changes.
 
 ## Find your error
 
-| Message or symptom | First thing to check |
+| Message or symptom | Go to |
 |---|---|
-| `Undefined control sequence` | Typo in a command, or a missing package. |
-| `Missing $ inserted` | A math command used outside math mode, or an unmatched `$`. |
-| `Extra alignment tab has been changed to \cr` | Too many `&` in a table or `align` row. |
-| `Missing } inserted` | A missing closing brace nearby. |
-| `Runaway argument?` | Usually a missing `}` or `\end{...}`. |
-| `Environment ... undefined` | A misspelled environment or a missing package. |
-| `\begin{...} ended by \end{...}` | `\begin` and `\end` names do not match. |
-| Reference shows `??` | Compile again; check the label exists and is spelled the same. |
-| Citation shows `?` | Check the citation key and that the `.bib` file is loaded. |
-| `File ... not found` | Wrong path, file name, extension, or capitalization. |
-| `Overfull \hbox` | Something is too wide for the line (a URL, equation, or table). |
-| Figure or table "moved" | Normal. Placement is a request, not a command. |
+| `Undefined control sequence` | [Fix](#undefined-control-sequence) |
+| `Missing $ inserted` | [Fix](#missing-dollar) |
+| `Extra alignment tab has been changed to \cr` | [Fix](#extra-alignment-tab) |
+| `Runaway argument?` or `Missing } inserted` | [Fix](#runaway-argument) |
+| `Environment ... undefined` | [Fix](#environment-undefined) |
+| `\begin{...} ended by \end{...}` | [Fix](#environment-mismatch) |
+| `Option clash` | [Fix](#option-clash) |
+| Reference shows `??` | [Fix](#reference-undefined) |
+| Citation shows `?` · citation undefined | [Fix](#citation-undefined) |
+| `File ... not found` | [Fix](#file-not-found) |
+| `.sty` not found | [Fix](#missing-package) |
+| Text disappeared | [Fix](#missing-text) |
+| `Overfull \hbox` | [Fix](#overfull-hbox) |
+| Figure or table moved | [Where floats go](float-placement.md) |
+
+## Errors and fixes
+
+The messages below come from compiling small broken files with pdfLaTeX. Line numbers and wording can differ slightly between versions.
+
+### Undefined control sequence {#undefined-control-sequence}
+
+```text
+! Undefined control sequence.
+l.3 We invited 80 students. Of these, \textbff
+                                              {48} replied (60\%).
+```
+
+**Meaning.** LaTeX met a command it does not know. The line breaks right after it.
+
+**Likely causes.** A spelling mistake, or a package that defines the command is not loaded.
+
+**Check first.** Read the command at the end of the first `l.` line.
+
+**Fix.** Correct the spelling, or add the `\usepackage` line.
+
+**Then verify.** Compile and find the text on the page.
+
+??? example "A small file that produces this"
+
+    ```latex
+    --8<-- "examples/errors/undefined-control-sequence/main.tex"
+    ```
+
+### Runaway argument / File ended while scanning {#runaway-argument}
+
+```text
+Runaway argument?
+! File ended while scanning use of \author .
+```
+
+**Meaning.** LaTeX kept reading to find a closing brace and reached the end of the file.
+
+**Likely causes.** A missing `}` or a missing `\end{...}`.
+
+**Check first.** Look at the command named in the message and count its braces.
+
+**Fix.** Add the brace where the argument should end.
+
+**Then verify.** Compile; the text after that point must be on the page again.
+
+??? example "A small file that produces this"
+
+    ```latex
+    --8<-- "examples/errors/missing-brace/main.tex"
+    ```
+
+### Missing $ inserted {#missing-dollar}
+
+```text
+! Missing $ inserted.
+l.3 The observation index is x_
+                               i.
+```
+
+**Meaning.** A command or symbol that only works in math appeared in ordinary text.
+
+**Likely causes.** `_`, `^` or a Greek letter outside math, or an unmatched `$`.
+
+**Check first.** Look at the character where the line breaks.
+
+**Fix.** Write `$x_i$`. For a literal underscore, write `\_`.
+
+**Then verify.** The symbol appears as intended, not only without an error.
+
+??? example "A small file that produces this"
+
+    ```latex
+    --8<-- "examples/errors/missing-dollar/main.tex"
+    ```
+
+### File not found {#file-not-found}
+
+```text
+! Package pdftex.def Error: File `figures/missing.pdf' not found: using draft setting.
+```
+
+**Meaning.** The path inside `\includegraphics` or `\input` does not point to a file.
+
+**Likely causes.** Wrong folder, name, capitalization or extension, for example `.pdf.pdf`.
+
+**Check first.** Compare the path with the real file, starting from the folder of `main.tex`.
+
+**Fix.** Move the file or correct the path. Do not delete the figure to silence the error.
+
+**Then verify.** The image you expect is on the page.
+
+??? example "A small file that produces this"
+
+    ```latex
+    --8<-- "examples/errors/file-not-found/main.tex"
+    ```
+
+### A .sty file is not found {#missing-package}
+
+```text
+! LaTeX Error: File `nosuchpackage.sty' not found.
+```
+
+**Meaning.** Your TeX installation lacks a package, or its name is misspelled.
+
+**Likely causes.** A small installation such as TinyTeX, or a typo.
+
+**Check first.** Check the spelling in `\usepackage`.
+
+**Fix.** Install the package (see [A package is missing](#a-package-is-missing)).
+
+**Then verify.** Compile again; another package may be missing too.
+
+??? example "A small file that produces this"
+
+    ```latex
+    --8<-- "examples/errors/missing-package/main.tex"
+    ```
+
+### Extra alignment tab {#extra-alignment-tab}
+
+```text
+! Extra alignment tab has been changed to \cr.
+```
+
+**Meaning.** A row has more cells than the table or alignment allows.
+
+**Likely causes.** One `&` too many, or a column letter missing in `\begin{tabular}{...}`.
+
+**Check first.** Count `&` in the named row. A row with three columns has two.
+
+**Fix.** Remove the extra `&` or add a column letter.
+
+**Then verify.** Compare every column with the data.
+
+??? example "A small file that produces this"
+
+    ```latex
+    --8<-- "examples/errors/extra-alignment-tab/main.tex"
+    ```
+
+### Environment undefined {#environment-undefined}
+
+```text
+! LaTeX Error: Environment algin undefined.
+```
+
+**Meaning.** LaTeX does not know the name in `\begin{...}`.
+
+**Likely causes.** A spelling mistake or a missing package.
+
+**Check first.** Read the name in the message.
+
+**Fix.** Correct it, for example `align`, and load `amsmath`.
+
+**Then verify.** Compile; correct the matching `\end` too.
+
+??? example "A small file that produces this"
+
+    ```latex
+    --8<-- "examples/errors/environment-undefined/main.tex"
+    ```
+
+### \begin ended by \end {#environment-mismatch}
+
+```text
+! LaTeX Error: \begin{itemize} on input line 3 ended by \end{enumerate}.
+```
+
+**Meaning.** An environment was closed with the wrong name.
+
+**Likely causes.** A copied `\end` line, or a missing inner `\end`.
+
+**Check first.** Go to the input line in the message and pair each `\begin` with an `\end`.
+
+**Fix.** Make the names match, innermost first.
+
+**Then verify.** The list or equation ends where you intend.
+
+??? example "A small file that produces this"
+
+    ```latex
+    --8<-- "examples/errors/mismatched-environment/main.tex"
+    ```
+
+### Option clash {#option-clash}
+
+```text
+! LaTeX Error: Option clash for package geometry.
+```
+
+**Meaning.** A package was requested twice with different options.
+
+**Likely causes.** Two `\usepackage` lines, or a class that already loads the package.
+
+**Check first.** Search the preamble and class for the package name.
+
+**Fix.** Keep one line, or use `\PassOptionsToPackage` before the class ([details](packages.md#option-clash)).
+
+**Then verify.** Page layout or colors are what you set.
+
+??? example "A small file that produces this"
+
+    ```latex
+    --8<-- "examples/errors/option-clash/main.tex"
+    ```
+
+### Citation undefined {#citation-undefined}
+
+```text
+LaTeX Warning: Citation `smith2099' on page 1 undefined on input line 3.
+```
+
+**Meaning.** The PDF shows `?` because no entry with that key was found. The build does not stop.
+
+**Likely causes.** A misspelled key, a `.bib` file in another folder, or BibTeX did not run.
+
+**Check first.** Search `references.bib` for the exact key.
+
+**Fix.** Correct the key or add the checked entry, then run the full build ([sequence](#bibliography)).
+
+**Then verify.** No `?` in the text and the entry is in the reference list.
+
+??? example "A small file that produces this"
+
+    ```latex
+    --8<-- "examples/errors/undefined-citation/main.tex"
+    ```
+
+### Reference undefined (??) {#reference-undefined}
+
+```text
+LaTeX Warning: Reference `fig:missing' on page 1 undefined on input line 3.
+```
+
+**Meaning.** The PDF shows `??`. The build does not stop.
+
+**Likely causes.** Only one pass so far, or `\label` and `\ref` differ.
+
+**Check first.** Compile again, then compare the two spellings.
+
+**Fix.** Correct the key; put `\label` after `\caption`.
+
+**Then verify.** The number matches the object.
+
+??? example "A small file that produces this"
+
+    ```latex
+    --8<-- "examples/errors/undefined-reference/main.tex"
+    ```
+
+### Part of a sentence disappeared {#missing-text}
+
+No error appears. An unescaped `%` started a comment, so the rest of that line was ignored. Write `\%`. Then read the sentence in the PDF, not only in the source.
+
+### Overfull \hbox {#overfull-hbox}
+
+```text
+Overfull \hbox (12.3pt too wide) in paragraph at lines 10--12
+```
+
+Something sticks into the margin: a long URL, word, equation or table. Look at those lines on the page. Use `\url{...}` for links, break equations ([long content](long-content.md)) or reduce the table. The number in this message depends on your document.
 
 ## How to debug, step by step
 

@@ -5,7 +5,7 @@ hide:
   - navigation
 ---
 
-[LaTeX for Academic Writing](index.md) / [Getting Started](index.md#getting-started) / 4 of 7
+[LaTeX for Academic Writing](index.md) / [Learn](learn/index.md) / Beginner 5 of 9
 
 # Read a research table
 
@@ -41,7 +41,7 @@ In a copy of [Homework](templates.md#homework), replace only the tabular block i
 
 Too many ampersands can trigger *Extra alignment tab*. Count two per ordinary row here. Too few may leave a blank cell without an error. Compare every column with the original output.
 
-To use a real table, check the units, sample, controls and standard error method before writing the notes. Save the source alongside your output.
+To use a real table, check the units, sample, controls and standard error method before writing the notes. Save the source alongside your output. When the numbers come from statistical software, see [Tables from a data file](learn/tables-from-software.md).
 
 ---
 

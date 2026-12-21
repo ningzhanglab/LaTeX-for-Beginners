@@ -1,0 +1,9 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\newcommand{\nsample}{80}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cond}[2]{\E\left[#1 \mid #2\right]}
+\begin{document}
+The sample has $N = \nsample$ students.
+The mean is $\E[y_i]$, and given a group it is $\cond{y_i}{g_i}$.
+\end{document}

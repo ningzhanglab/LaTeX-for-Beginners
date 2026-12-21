@@ -1,0 +1,110 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=14mm]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\newcommand{\head}[1]{\medskip{\large\bfseries #1}\par\smallskip}
+\newenvironment{sheet}{\par\begin{tabular}{@{}p{0.49\linewidth}p{0.47\linewidth}@{}}}{\end{tabular}\par}
+\begin{document}
+{\Large\bfseries LaTeX quick sheet}\hfill Two pages for daily use
+
+\head{A complete document}
+\begin{verbatim}
+\documentclass{article}
+\usepackage{amsmath,graphicx,booktabs}
+\begin{document}
+\section{Question}
+We invited 80 students. Of these, 52 replied (65\%).
+\end{document}
+\end{verbatim}
+Build on your computer: \verb|latexmk -pdf main.tex|. In Overleaf: Recompile.
+
+\head{Text}
+\begin{sheet}
+\verb|\section{...}|, \verb|\subsection{...}| & numbered headings \\
+blank line & new paragraph \\
+\verb|\textbf{...}|, \verb|\emph{...}| & bold, emphasis \\
+\verb|\% \& \_ \# \$ \{ \}| & print the special character \\
+\verb|``quoted''|, \verb|1--5| & quotation marks, number range \\
+\verb|~| & space that does not break \\
+\verb|\footnote{...}|, \verb|\url{...}| & footnote; link (needs url or hyperref) \\
+\end{sheet}
+
+\head{Math}
+\begin{sheet}
+\verb|$x_i^2$| & inline, subscript and superscript \\
+\verb|\[ ... \]| & display, no number \\
+\verb|\begin{equation} ... \end{equation}| & display, numbered \\
+\verb|\begin{align} a &= b \\ &= c \end{align}| & aligned steps (amsmath) \\
+\verb|\frac{a}{b}|, \verb|\sum_{i=1}^{n}|, \verb|\sqrt{x}| & fraction, sum, root \\
+\verb|\alpha \beta \varepsilon| & Greek letters \\
+\verb|\text{if }| & words inside math \\
+\end{sheet}
+
+\head{Lists}
+\begin{verbatim}
+\begin{itemize}        \begin{enumerate}
+  \item First            \item First
+\end{itemize}          \end{enumerate}
+\end{verbatim}
+
+\head{Refer and cite}
+\begin{sheet}
+\verb|\caption{...}\label{tab:main}| & label after the caption \\
+\verb|Table~\ref{tab:main}|, \verb|\eqref{eq:m}| & number of an object; equation number \\
+\verb|\citet{key}|, \verb|\citep{key}| & Author (year); (Author, year) with natbib \\
+\verb|\bibliographystyle{plainnat}| & with natbib and BibTeX \\
+\verb|\bibliography{references}| & reads \texttt{references.bib} \\
+\end{sheet}
+\newpage
+
+\head{Table}
+\begin{verbatim}
+\begin{table}[htbp]
+  \centering
+  \caption{Replies by group}
+  \label{tab:replies}
+  \begin{tabular}{lrr}
+    \toprule
+    Group & Invited & Replied \\
+    \midrule
+    A & 40 & 26 \\
+    B & 40 & 22 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{verbatim}
+\verb|l c r| set the columns; \verb|&| moves to the next cell; \verb|\\| ends a row.
+
+\head{Figure (graphicx)}
+\begin{verbatim}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/graph.pdf}
+  \caption{What, which sample, which year}
+  \label{fig:graph}
+\end{figure}
+\end{verbatim}
+Two panels in one row: load \texttt{subcaption}, use two
+\verb|subfigure| blocks of width \verb|0.48\textwidth| with \verb|\hfill|
+between them and \textbf{no blank line}.
+
+\head{Fix an error: read the first message}
+\begin{sheet}
+\texttt{Undefined control sequence} & misspelled command or missing package \\
+\texttt{Missing \$ inserted} & math symbol in text, or unmatched \verb|$| \\
+\texttt{Runaway argument?} & missing \verb|}| or \verb|\end{...}| \\
+\texttt{Extra alignment tab} & one \verb|&| too many \\
+\texttt{File ... not found} & path, name, extension or capitalization \\
+\texttt{??} in the PDF & compile again; compare label and ref \\
+\texttt{?} citation & compare the key; run BibTeX \\
+text disappeared & unescaped \verb|%| \\
+\end{sheet}
+
+\head{Before you share}
+Numbers in the text agree with tables. No \texttt{??} or \texttt{?}.
+Every figure has a source, sample and units. Read the PDF, not only the source.
+\end{document}

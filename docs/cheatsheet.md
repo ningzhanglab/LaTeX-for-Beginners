@@ -1,9 +1,10 @@
 # Cheat Sheet
 
-Quick lookup for the commands you will use most. The full 12-page PDF is below the tables. Use the search box (top of the page) to find a command.
+Quick lookup for the commands you will use most. Print the two-page quick sheet, or search this site for a command. Full syntax is in [Commands A–Z](reference/commands.md).
 
 <div class="actions" markdown>
-[:material-download: Download the PDF](../02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.pdf){ .md-button .md-button--primary }
+[:material-printer: Two-page quick sheet (PDF)](../02_LaTeX_Cheat_Sheets/LaTeX_Quick_Sheet.pdf){ .md-button .md-button--primary }
+[:material-download: Full writing reference, 12 pages](../02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.pdf){ .md-button }
 [:material-file-code: Source (.tex)](../02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.tex){ .md-button }
 </div>
 
@@ -81,6 +82,8 @@ Math mode ignores the spaces you type. Add space with these commands, smallest t
 Stuck on an error? See [Troubleshooting](learn/troubleshooting.md).
 
 ## The full PDF
+
+The 12-page reference collects patterns for paper writing.
 
 <iframe class="pdf-frame" src="../files/02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.pdf" title="LaTeX Paper-Writing Cheat Sheet"></iframe>
 

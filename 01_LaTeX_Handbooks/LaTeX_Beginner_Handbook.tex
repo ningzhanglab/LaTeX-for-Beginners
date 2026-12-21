@@ -2154,7 +2154,7 @@ stop floats crossing a boundary & \code{\textbackslash FloatBarrier} \\
 \end{tabularx}
 \end{center}
 
-\tip{This section is deliberately repetitive. A beginner learns these commands by seeing them repeatedly in different contexts, not by memorizing a vocabulary list once.}
+\tip{You do not need to memorize these commands. Come back to this section when you need one.}
 
 
 
@@ -2162,7 +2162,7 @@ stop floats crossing a boundary & \code{\textbackslash FloatBarrier} \\
 \part{Gap Check: More Small Commands Beginners Commonly Miss}
 % ============================================================
 
-This part is a second-pass audit of the handbook. The commands here are not exotic tricks. They are small pieces of LaTeX that experienced users reach for repeatedly, especially when polishing research papers, referee responses, appendices, and course notes.
+The commands here are not exotic tricks. They are small pieces of LaTeX that experienced users reach for repeatedly, especially when polishing research papers, referee responses, appendices, and course notes.
 
 \section{A Command Name Can Eat the Space After It}
 
@@ -4076,7 +4076,7 @@ The sample contains $N=12{,}480$ unit-period observations.
 \begin{itemize}
   \item Use math mode only for symbols: \code{\$Y\_\{it\}\$}, not for the surrounding sentence.
   \item \code{\textbackslash mathbf\{W\}} makes a bold mathematical symbol for a vector.
-  \item \code{12\{,\}480} protects the comma as punctuation rather than mathematical spacing.
+  \item In math mode a bare comma is punctuation and gets a small space after it. \code{12\{,\}480} makes it an ordinary symbol, so the number has no gap.
 \end{itemize}
 
 \section{A Small Notation Style Guide}

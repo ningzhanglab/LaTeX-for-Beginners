@@ -1,6 +1,6 @@
 // Econ101 reading shell. Course builds embed a local copy, including the outline.
 (() => {
-  const catalog = {"latex": [["index.html", "LaTeX for Academic Writing"], ["about/changelog/index.html", "Changelog"], ["about/contributing/index.html", "Contributing"], ["about/faq/index.html", "FAQ"], ["about/license/index.html", "License"], ["cheatsheet/index.html", "Cheat sheet"], ["cite-a-paper/index.html", "Cite a paper"], ["first-document/index.html", "See your first PDF"], ["go-deeper/index.html", "Study by topic"], ["insert-a-figure/index.html", "Put a figure in your paper"], ["learn/index.html", "Handbook contents"], ["learn/path/index.html", "One-week learning path"], ["learn/troubleshooting/index.html", "Troubleshooting"], ["read-a-table/index.html", "Read a research table"], ["read-an-equation/index.html", "Read an equation"], ["resources/index.html", "Find a resource"], ["review-your-paper/index.html", "Review and share your work"], ["setup/index.html", "Setup"], ["templates/index.html", "Templates"], ["write-a-paragraph/index.html", "Write a paragraph"]]},
+  const catalog = {"latex": [["index.html", "LaTeX for Academic Writing"], ["about/changelog/index.html", "Changelog"], ["about/contributing/index.html", "Contributing"], ["about/faq/index.html", "FAQ"], ["about/license/index.html", "License"], ["cheatsheet/index.html", "Cheat sheet"], ["cite-a-paper/index.html", "Cite a paper"], ["examples/index.html", "Examples"], ["examples/short-report/index.html", "Write a short report"], ["first-document/index.html", "See your first PDF"], ["go-deeper/index.html", "Go Deeper"], ["insert-a-figure/index.html", "Put a figure in your paper"], ["learn/align-equations/index.html", "Align equations"], ["learn/beamer/index.html", "Slides with Beamer"], ["learn/biblatex/index.html", "Use biblatex and Biber"], ["learn/bibliography/index.html", "Manage a bibliography"], ["learn/cross-references/index.html", "Number and refer"], ["learn/first-error/index.html", "Fix your first error"], ["learn/float-placement/index.html", "Where figures and tables go"], ["learn/index.html", "Choose a path"], ["learn/journal-formats/index.html", "Prepare for a journal"], ["learn/long-content/index.html", "Long equations and long tables"], ["learn/macros/index.html", "Define your own commands"], ["learn/packages/index.html", "Classes, packages and conflicts"], ["learn/part-01/index.html", "Part 1. Start Here: How LaTeX Works"], ["learn/part-02/index.html", "Part 2. Text, Punctuation, and Document Structure"], ["learn/part-03/index.html", "Part 3. Math from Zero: Syntax You Will Reuse"], ["learn/part-04/index.html", "Part 4. Equations in an Academic Paper"], ["learn/part-05/index.html", "Part 5. Small Commands and Layout Tricks You Will Use Constantly"], ["learn/part-06/index.html", "Part 6. Gap Check: More Small Commands Beginners Commonly Miss"], ["learn/part-07/index.html", "Part 7. Showing Code and Referencing Things in Your Paper"], ["learn/part-08/index.html", "Part 8. Tables: From First Table to Paper-Ready Table"], ["learn/part-09/index.html", "Part 9. Figures and Graphics"], ["learn/part-10/index.html", "Part 10. Cross-References, Footnotes, Links, and Citations"], ["learn/part-11/index.html", "Part 11. Research Paper-Writing Patterns You Will Actually Reuse"], ["learn/part-12/index.html", "Part 12. Appendices, Project Organization, and Reuse"], ["learn/part-13/index.html", "Part 13. Common Mistakes and Debugging"], ["learn/part-14/index.html", "Part 14. Complete Beginner Templates"], ["learn/part-15/index.html", "Part 15. Quick Reference for Daily Use"], ["learn/path/index.html", "One-week plan"], ["learn/reproducible-builds/index.html", "Reproducible builds"], ["learn/side-by-side-figures/index.html", "Two figures side by side"], ["learn/split-files/index.html", "Split a paper into files"], ["learn/tables-from-software/index.html", "Tables from a data file"], ["learn/troubleshooting/index.html", "Common errors"], ["read-a-table/index.html", "Read a research table"], ["read-an-equation/index.html", "Read an equation"], ["reference/commands/index.html", "Commands A–Z"], ["reference/glossary/index.html", "Glossary"], ["resources/index.html", "Find a resource"], ["review-your-paper/index.html", "Review and share your work"], ["setup/index.html", "Setup"], ["templates/index.html", "Templates"], ["topics/index.html", "Topics"], ["write-a-paragraph/index.html", "Write a paragraph"]]},
     edition = "latex";
   const source = document.currentScript?.src;
   function mount() {
@@ -339,7 +339,7 @@
               '"><small>' +
               (i ? "Continue →" : "Previous ←") +
               "</small><b>" +
-              esc(entry[1]) +
+              esc(key === "github" && entry[0] === "course.html" ? "Practice simulator" : entry[1]) +
               "</b></a>"
             : "",
         )
@@ -431,8 +431,8 @@
       "</h1>" +
       (intro ? '<p class="lede">' + esc(intro) + "</p>" : "") +
       '<div class="facts"><span><b>' +
-      minutes +
-      "</b> min read</span><span>" +
+      (sim ? "15–20</b> min practice" : minutes + "</b> min read") +
+      "</span><span>" +
       esc(
         home
           ? "Getting started"
