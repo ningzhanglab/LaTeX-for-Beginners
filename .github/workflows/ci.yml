@@ -5,6 +5,8 @@ on:
     branches: [main, dev]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '27 7 * * *'
 
 permissions:
   contents: read
@@ -59,14 +61,25 @@ jobs:
           name: latex-page-previews
           path: previews/
           if-no-files-found: warn
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Render and validate the standalone Econ101 edition
+        shell: bash
+        run: |
+          args=()
+          if [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            args+=(--latest)
+          fi
+          python3 econ101.py "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'pull_request'
         with:
           name: latex-site-preview
-          path: site/
+          path: econ101-site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: econ101-site/
 
   deploy:
     name: Deploy to GitHub Pages
