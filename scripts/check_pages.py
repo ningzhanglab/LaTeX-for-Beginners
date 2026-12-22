@@ -12,7 +12,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError, sync_playwright
 
 from check_catalog import check as check_catalog
 
@@ -69,7 +69,11 @@ with sync_playwright() as pw:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, path)
             if width == 1440:
                 assert not page.locator("article img:not([alt]), article img[alt='']").count(), path
-                page.wait_for_function("[...document.images].every(i => i.complete)")
+                try:
+                    page.wait_for_function("[...document.images].every(i => i.complete)")
+                except TimeoutError:
+                    raise AssertionError((path, page.evaluate(
+                        "[...document.images].filter(i => !i.complete).map(i => [i.src, i.loading])")))
                 assert page.evaluate("[...document.querySelectorAll('article img')].every(i => i.naturalWidth)"), path
                 links.update(page.evaluate("[...document.querySelectorAll('article a[href]')].map(a => a.href)"))
         print(width, "passed,", len(pages), "pages")
