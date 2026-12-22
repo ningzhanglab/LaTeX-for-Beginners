@@ -25,6 +25,15 @@ jobs:
           work_in_root_file_dir: true
           latexmk_use_lualatex: false
 
+  examples:
+    name: Check teaching examples
+    runs-on: ubuntu-latest
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y poppler-utils
+      - run: python3 scripts/check_examples.py
+
   site:
     name: Build site
     runs-on: ubuntu-latest
@@ -50,13 +59,18 @@ jobs:
           name: latex-page-previews
           path: previews/
           if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: latex-site-preview
+          path: site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
     name: Deploy to GitHub Pages
-    needs: [latex, site]
+    needs: [latex, examples, site]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:

@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
+import make_chapters
 from prepare_site import DOCS, ROOT, FILES, TEMPLATES
 
 def check_downloads(compile_projects):
@@ -32,7 +33,7 @@ def check_downloads(compile_projects):
 
 def check_repository_links():
     # A successful site build can mask links to ignored inputs on GitHub.
-    generated = {"setup.md", "learn/index.md", "about/contributing.md"}
+    generated = {"setup.md", "about/contributing.md"}
     for page in DOCS.rglob("*.md"):
         relative = page.relative_to(DOCS).as_posix()
         if relative in generated:
@@ -48,6 +49,38 @@ def check_repository_links():
                 dest = path.relative_to(DOCS).as_posix()
                 assert dest not in generated and not dest.startswith(("files/", "assets/thumbs/")), (page, target)
     assert not re.search(r"`+\d+(?:–\d+)?[,. ]", (DOCS / "go-deeper.md").read_text())
+
+
+def check_handbook_pages():
+    """Committed chapter pages match the source, and keep every code listing."""
+    committed = sorted(p.relative_to(DOCS).as_posix() for p in DOCS.glob("learn/part-*.md"))
+    pages = make_chapters.build()
+    assert committed == sorted(n for n in pages if n != "learn/index.md")
+    for name, text in pages.items():
+        assert (DOCS / name).read_text() == text, (name, "run scripts/make_chapters.py")
+    tex = make_chapters.BOOK.with_suffix(".tex").read_text().split("\\begin{document}", 1)[1]
+    listings = re.findall(r"\\begin\{(lstlisting|verbatim)\}(?:\[[^\]]*\])?[ \t]*\n(.*?)\\end\{\1\}", tex, re.S)
+    strip = lambda s: re.sub(r"(?m)^ +", "", s).strip()
+    web = strip("".join(pages.values()))
+    assert len(listings) > 200
+    for _, code in listings:
+        assert strip(code) in web, ("listing missing from the web pages", code[:80])
+
+
+def check_teaching_files():
+    for folder in (ROOT / "examples").glob("*/main.tex"):
+        name = folder.parent.name
+        with zipfile.ZipFile(FILES / "examples" / (name + ".zip")) as archive:
+            assert {"main.tex", "LICENSE"} <= set(archive.namelist()), name
+            for member in archive.namelist():
+                source = ROOT / "LICENSE" if member == "LICENSE" else folder.parent / member
+                assert archive.read(member) == source.read_bytes(), (name, member)
+        if name != "biblatex":
+            assert (folder.parent / "main.pdf").is_file(), name
+            assert (DOCS / "assets" / "examples" / (name + ".png")).is_file(), name
+    info = subprocess.check_output(
+        ["pdfinfo", ROOT / "02_LaTeX_Cheat_Sheets" / "LaTeX_Quick_Sheet.pdf"], text=True)
+    assert re.search(r"Pages:\s+2\b", info), "the quick sheet must stay two pages"
 
 
 def check_lessons():
@@ -71,4 +104,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--compile", action="store_true")
     check_lessons()
+    check_handbook_pages()
+    check_teaching_files()
     check_downloads(parser.parse_args().compile)

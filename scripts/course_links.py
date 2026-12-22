@@ -21,7 +21,7 @@ def on_page_markdown(markdown, page, **kwargs):
             asset = "setup.md"
         elif path == "../CONTRIBUTING.md":
             asset = "about/contributing.md"
-        elif re.match(r"^\.\./0[0-3]_", path):
+        elif re.match(r"^\.\./(0[0-3]_|examples/)", path):
             asset = "files/" + path[3:]
         else:
             return match[0]

@@ -1,0 +1,57 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[round]{natbib}
+\begin{document}
+\title{Who replied to the survey?}
+\author{Your Name}
+\date{}
+\maketitle
+
+\section{Question}
+How many invited students replied, and does the share differ by group?
+All data here are fictional.
+
+\section{Data and method}\label{sec:data}
+We invited 80 students, 40 in each of two groups.
+The response rate is
+\begin{equation}
+  r = \frac{\text{replied}}{\text{invited}} .
+  \label{eq:rate}
+\end{equation}
+
+\section{Results}
+Table~\ref{tab:replies} applies equation~\eqref{eq:rate}.
+Overall, 48 of 80 students replied (60\%).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Replies by group}
+  \label{tab:replies}
+  \begin{tabular}{lrrr}
+    \toprule
+    Group & Invited & Replied & Rate \\
+    \midrule
+    A & 40 & 26 & 65\% \\
+    B & 40 & 22 & 55\% \\
+    \midrule
+    All & 80 & 48 & 60\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.55\textwidth]{figures/panel-a.pdf}
+  \caption{Replies in Group A}
+  \label{fig:a}
+\end{figure}
+
+Figure~\ref{fig:a} draws the Group A counts. A difference between two
+fictional groups does not show what caused it
+\citep[see the placeholder entry in][]{example2020}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

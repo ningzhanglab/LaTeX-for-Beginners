@@ -5,11 +5,11 @@ hide:
   - navigation
 ---
 
-[LaTeX for Academic Writing](index.md) / [Getting Started](index.md#getting-started) / 5 of 7
+[LaTeX for Academic Writing](index.md) / [Learn](learn/index.md) / Beginner 6 of 9
 
 # Put a figure in your paper
 
-Coming from Python? You can start here. [See how a source file becomes a PDF](first-document.md) if compiling is new to you.
+You will change the caption of a figure that already compiles, then learn how to add your own image. [See how a source file becomes a PDF](first-document.md) if compiling is new to you.
 
 ## Start with a working figure
 
@@ -19,7 +19,24 @@ Coming from Python? You can start here. [See how a source file becomes a PDF](fi
 
 To follow along, unpack the [complete Paper ZIP](https://ningzhanglab.github.io/LaTeX-for-Beginners/files/templates/paper.zip) into a new folder. Keep main.tex, references.bib and the figures folder together. Compile main.tex unchanged first.
 
-**No Python files?** Find `figures/example_figure.pdf` in Results. Change only `\caption{Main Result}` to `\caption{Estimates by period}`. Compile again and look for the same graph with a new caption. Stop here or read the example below. The country caption belongs to a different graph.
+Find `figures/example_figure.pdf` in Results. Change only `\caption{Main Result}` to `\caption{Estimates by period}`. Compile again and look for the same graph with a new caption.
+
+## Add your own image
+
+Put the image file in the `figures` folder of your project, load `graphicx` in the preamble, then write:
+
+```latex
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/your-graph.pdf}
+  \caption{What the graph shows, for which sample and year}
+  \label{fig:your-graph}
+\end{figure}
+```
+
+PDF suits charts exported from statistical software. PNG and JPG also work with pdfLaTeX. The path starts at the folder that holds `main.tex`. Refer to the figure with `Figure~\ref{fig:your-graph}`. To place two images in one row, see [Two figures side by side](learn/side-by-side-figures.md).
+
+You can stop here. The rest of this page is an optional example that reuses a chart made in the Python course.
 
 ## When you have the country graph and its notes
 
@@ -52,9 +69,17 @@ Check the alternative description separately against the graph. For the country 
 
 Keep the project and PDF. [Check the conclusion before sharing](review-your-paper.md).
 
+<fieldset class="quiz" markdown="0">
+<legend>Quick check</legend>
+<p>Your file is in <code>figures/plot.pdf</code> beside <code>main.tex</code>. Which path is right?</p>
+<label class="no"><input type="radio" name="quiz5"><span><code>plot.pdf</code></span><small>✗ No. LaTeX would look beside main.tex.</small></label>
+<label class="ok"><input type="radio" name="quiz5"><span><code>figures/plot.pdf</code></span><small>✓ Yes. The path starts at the folder that holds main.tex.</small></label>
+<label class="no"><input type="radio" name="quiz5"><span>The full path on your computer</span><small>✗ It works only on your machine and breaks when you share the project.</small></label>
+</fieldset>
+
 ---
 
-[Cite a paper →](cite-a-paper.md)
+[Number and refer →](learn/cross-references.md)
 
 Previous · [Read a research table](read-a-table.md)
 

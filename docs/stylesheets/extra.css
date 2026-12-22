@@ -41,3 +41,28 @@ body :is(a,button,summary,input,[tabindex]):focus-visible {outline:3px solid var
 .pdf-frame {width:100%;height:80vh;border:1px solid var(--course-line)}
 @media(max-width:1023px){.course-pair{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0}.course-sheet{max-width:560px}}
 @media(max-width:767px){.md-typeset h1{font-size:1.5rem}.md-content__inner{margin-inline:16px}.course-sheet,.gallery .body{padding:16px}.md-typeset a.md-button{padding:12px 16px}}
+/* source beside page, and the pictures of compiled examples */
+.pair {display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.pair>* {min-width:0}
+.md-typeset img.result {display:block;max-width:min(100%,560px);height:auto;background:#fff;border:1px solid var(--course-line);border-radius:8px}
+.md-typeset .arithmatex {max-width:100%;overflow-x:auto}
+.md-typeset table:not([class]) {font-size:.75rem}
+@media(max-width:1023px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media print {.md-typeset details>:not(summary){display:block}.pdf-frame{display:none}}
+.course-sheet pre {white-space:pre-wrap;margin:1em 0}
+.md-typeset :is(.pair,.course-sheet) pre>code {white-space:pre-wrap}
+
+.quiz,.try {border:1px solid var(--course-line);border-radius:10px;padding:16px 20px;margin:28px 0;min-width:0}
+.quiz legend {padding:0 6px;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.quiz label {display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;border:1px solid var(--course-line);border-radius:8px;padding:8px 12px;margin:8px 0;cursor:pointer}
+.quiz small {display:none;grid-column:2;margin-top:4px}
+.quiz input:checked ~ small {display:block}
+.quiz label.ok:has(input:checked) {border-color:#2e7d4f;background:rgba(46,125,79,.08)}
+.quiz label.no:has(input:checked) {border-color:#a4552d;background:rgba(164,85,45,.08)}
+.try-controls label {display:block;margin-bottom:8px}
+.try-controls input[type=range] {width:100%}
+.try-toggle input {margin-right:8px}
+.try-verdict {font-weight:600}
+
+/* Material's prev/next footer is a black bar inside the shared reader. */
+econ-reader .md-footer { display: none !important; }

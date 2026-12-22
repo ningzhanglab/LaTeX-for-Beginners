@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{placeins}
+\begin{document}
+\section{Results}
+Figure~\ref{fig:a} shows the first group. It may move to another
+position on the page; the sentence still finds it.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\textwidth]{figures/panel-a.pdf}
+  \caption{Replies in Group A}
+  \label{fig:a}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion}
+Pending figures are placed before this heading.
+\end{document}

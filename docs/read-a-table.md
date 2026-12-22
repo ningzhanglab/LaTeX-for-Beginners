@@ -5,7 +5,7 @@ hide:
   - navigation
 ---
 
-[LaTeX for Academic Writing](index.md) / [Getting Started](index.md#getting-started) / 4 of 7
+[LaTeX for Academic Writing](index.md) / [Learn](learn/index.md) / Beginner 5 of 9
 
 # Read a research table
 
@@ -41,7 +41,15 @@ In a copy of [Homework](templates.md#homework), replace only the tabular block i
 
 Too many ampersands can trigger *Extra alignment tab*. Count two per ordinary row here. Too few may leave a blank cell without an error. Compare every column with the original output.
 
-To use a real table, check the units, sample, controls and standard error method before writing the notes. Save the source alongside your output.
+To use a real table, check the units, sample, controls and standard error method before writing the notes. Save the source alongside your output. When the numbers come from statistical software, see [Tables from a data file](learn/tables-from-software.md).
+
+<fieldset class="quiz" markdown="0">
+<legend>Quick check</legend>
+<p>A table has four columns. How many <code>&amp;</code> belong in a full row?</p>
+<label class="ok"><input type="radio" name="quiz4"><span>Three</span><small>✓ Yes. One between each pair of neighbouring columns.</small></label>
+<label class="no"><input type="radio" name="quiz4"><span>Four</span><small>✗ No. A fourth would start a fifth column and stop the build.</small></label>
+<label class="no"><input type="radio" name="quiz4"><span>Two</span><small>✗ No. That fills only three columns.</small></label>
+</fieldset>
 
 ---
 

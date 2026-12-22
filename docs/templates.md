@@ -61,6 +61,17 @@ Pick a template, open it in Overleaf or download it, then change one thing and r
 </div>
 </div>
 
+## Before you start
+
+| Template | Entry file | Also needed | If something is missing |
+|---|---|---|---|
+| Minimal | `main.tex` | nothing | — |
+| Homework | `main.tex` | nothing | — |
+| Paper | `main.tex` | `references.bib`, `figures/example_figure.pdf` | Unzip the whole project again into a new folder. A [figure that is not found](learn/troubleshooting.md#file-not-found) means the path or folder changed. |
+| Slides | `main.tex` | nothing | — |
+
+The `.tex` links show the same file under its repository name, such as `LaTeX_Template_01_Minimal.tex`; inside each ZIP it is `main.tex`. A missing `.sty` file is a [missing package](learn/troubleshooting.md#a-package-is-missing).
+
 ## Which engine?
 
 All four templates compile with **pdfLaTeX**, the default on Overleaf and in VS Code with LaTeX Workshop. The paper template uses BibTeX, which both handle automatically.
