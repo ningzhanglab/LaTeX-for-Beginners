@@ -102,10 +102,32 @@ def picture(pdf, target):
                     str(pdf), str(target.with_suffix(""))], check=True)
 
 
+# panel widths offered by the slider on the side-by-side page, plus one with an empty line
+WIDTHS = ["30", "40", "45", "48", "49", "50", "55"]
+
+
+def variants(scratch, write):
+    source = (EXAMPLES / "side-by-side" / "main.tex").read_text()
+    cases = [("w" + w, source.replace("{0.48\\textwidth}", "{0." + w + "\\textwidth}"), int(w) < 50)
+             for w in WIDTHS]
+    cases.append(("blank", source.replace("  \\hfill", "\n  \\hfill"), False))
+    for label, text, one_row in cases:
+        folder = scratch / "variants" / label
+        shutil.copytree(EXAMPLES / "side-by-side", folder, ignore=shutil.ignore_patterns("main.pdf"))
+        (folder / "main.tex").write_text(text)
+        assert latexmk(folder).returncode == 0, label
+        page = subprocess.check_output(["pdftotext", "-layout", str(folder / "main.pdf"), "-"], text=True)
+        assert bool(re.search(r"\(a\) Group A.*\(b\) Group B", page)) == one_row, (label, "layout changed")
+        if write:
+            picture(folder / "main.pdf", ROOT / "docs" / "assets" / "examples" / f"side-by-side-{label}.png")
+    print("ok    side-by-side variants")
+
+
 def main(write):
     with tempfile.TemporaryDirectory() as tmp:
         scratch = Path(tmp)
         draw_figures(scratch, write)
+        variants(scratch, write)
         for source in sorted(p.parent for p in EXAMPLES.glob("*/main.tex")):
             name = source.name
             if name in NEEDS and not installed(NEEDS[name]):

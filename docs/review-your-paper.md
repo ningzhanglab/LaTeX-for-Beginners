@@ -64,6 +64,14 @@ Keep the project folder and reviewed PDF together. Record the change locally if 
 
 You can stop here. You now have a way to review both the wording and the page.
 
+<fieldset class="quiz" markdown="0">
+<legend>Quick check</legend>
+<p>The file compiles with no errors or warnings. What does that tell you?</p>
+<label class="no"><input type="radio" name="quiz8"><span>The numbers agree with the data</span><small>✗ No. LaTeX never checks your evidence.</small></label>
+<label class="ok"><input type="radio" name="quiz8"><span>LaTeX could process the source</span><small>✓ Yes. Claims, numbers and layout still need your eyes.</small></label>
+<label class="no"><input type="radio" name="quiz8"><span>The paper is ready to send</span><small>✗ Not yet. Open the PDF and read it.</small></label>
+</fieldset>
+
 ---
 
 [Write a short report →](examples/short-report.md)

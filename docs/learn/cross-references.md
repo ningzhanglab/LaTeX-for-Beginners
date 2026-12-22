@@ -42,6 +42,14 @@ LaTeX needs one pass to collect labels and another to insert them, so compile ag
 
 If the number is a section number when you expected a table number, the `\label` is before the `\caption`.
 
+<fieldset class="quiz" markdown="0">
+<legend>Quick check</legend>
+<p>Where does <code>\label</code> go in a table?</p>
+<label class="no"><input type="radio" name="quiz6"><span>Before <code>\caption</code></span><small>✗ No. It would pick up the section number.</small></label>
+<label class="ok"><input type="radio" name="quiz6"><span>After <code>\caption</code></span><small>✓ Yes. The caption creates the table number.</small></label>
+<label class="no"><input type="radio" name="quiz6"><span>Anywhere in the file</span><small>✗ No. It names whatever was numbered last.</small></label>
+</fieldset>
+
 ---
 
 [Cite a paper →](../cite-a-paper.md)

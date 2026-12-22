@@ -53,6 +53,14 @@ A missing brace or `\end{...}` is often reported later than where you made it. L
 
 [All common errors](troubleshooting.md) lists each message with its fix.
 
+<fieldset class="quiz" markdown="0">
+<legend>Quick check</legend>
+<p>The log shows five errors. Where do you start?</p>
+<label class="no"><input type="radio" name="quiz2"><span>The last one</span><small>✗ No. Later messages are often caused by an earlier one.</small></label>
+<label class="ok"><input type="radio" name="quiz2"><span>The first one</span><small>✓ Yes. Fix it, compile again, then read what is left.</small></label>
+<label class="no"><input type="radio" name="quiz2"><span>Whichever looks easiest</span><small>✗ You may be chasing a side effect. Start with the first.</small></label>
+</fieldset>
+
 ---
 
 [Read an equation →](../read-an-equation.md)

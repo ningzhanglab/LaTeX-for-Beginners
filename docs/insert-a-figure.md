@@ -69,6 +69,14 @@ Check the alternative description separately against the graph. For the country 
 
 Keep the project and PDF. [Check the conclusion before sharing](review-your-paper.md).
 
+<fieldset class="quiz" markdown="0">
+<legend>Quick check</legend>
+<p>Your file is in <code>figures/plot.pdf</code> beside <code>main.tex</code>. Which path is right?</p>
+<label class="no"><input type="radio" name="quiz5"><span><code>plot.pdf</code></span><small>✗ No. LaTeX would look beside main.tex.</small></label>
+<label class="ok"><input type="radio" name="quiz5"><span><code>figures/plot.pdf</code></span><small>✓ Yes. The path starts at the folder that holds main.tex.</small></label>
+<label class="no"><input type="radio" name="quiz5"><span>The full path on your computer</span><small>✗ It works only on your machine and breaks when you share the project.</small></label>
+</fieldset>
+
 ---
 
 [Number and refer →](learn/cross-references.md)

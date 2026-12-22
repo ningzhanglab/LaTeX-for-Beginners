@@ -110,6 +110,7 @@ nav:
 extra_javascript:
   - assets/textbook.js
   - assets/course.js
+  - assets/widgets.js
 extra_css:
   - stylesheets/extra.css
 

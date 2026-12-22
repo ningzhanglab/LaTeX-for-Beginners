@@ -31,6 +31,14 @@ If the editor reports *Missing $ inserted*, check for a subscript in ordinary pr
 
 You can stop once you can match each symbol to its source. To line up several steps of a derivation, continue with [Align equations](learn/align-equations.md).
 
+<fieldset class="quiz" markdown="0">
+<legend>Quick check</legend>
+<p>How do you write a subscripted variable inside an ordinary sentence?</p>
+<label class="no"><input type="radio" name="quiz3"><span><code>z_i</code></span><small>✗ No. Outside math this gives <em>Missing $ inserted</em>.</small></label>
+<label class="ok"><input type="radio" name="quiz3"><span><code>$z_i$</code></span><small>✓ Yes. The dollar signs switch math on and off.</small></label>
+<label class="no"><input type="radio" name="quiz3"><span><code>\begin{equation} z_i \end{equation}</code></span><small>✗ That makes a separate numbered line, not part of the sentence.</small></label>
+</fieldset>
+
 ---
 
 [Read a research table →](read-a-table.md)

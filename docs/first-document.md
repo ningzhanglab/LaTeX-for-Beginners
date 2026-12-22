@@ -98,6 +98,14 @@ To put your name on a seminar paper, use the [Minimal template](templates.md#min
 
 Keep your project for editing and your PDF for reading. You can stop here.
 
+<fieldset class="quiz" markdown="0">
+<legend>Quick check</legend>
+<p>You change <code>52</code> to <code>48</code> and compile. What happens to <code>65\%</code>?</p>
+<label class="no"><input type="radio" name="quiz0"><span>It becomes 60% by itself</span><small>✗ No. LaTeX prints what you type; it does not calculate this.</small></label>
+<label class="ok"><input type="radio" name="quiz0"><span>It stays 65% until you edit it</span><small>✓ Yes. Check the arithmetic yourself.</small></label>
+<label class="no"><input type="radio" name="quiz0"><span>Compiling stops with an error</span><small>✗ No. The file is valid, so nothing warns you.</small></label>
+</fieldset>
+
 ---
 
 [Write a paragraph →](write-a-paragraph.md)

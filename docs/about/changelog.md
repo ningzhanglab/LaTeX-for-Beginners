@@ -6,6 +6,7 @@ Newest first.
 
 - **Learning paths:** quick start, nine Beginner lessons, six Intermediate and seven Advanced topics, each with a compiled example.
 - **Look things up:** Topics, commands A–Z, a glossary, one page of common errors and fixes, and search that finds commands and error messages.
+- **Try it:** a quick check in each Beginner lesson, a predict-first box for the `%` trap, and a panel-width slider showing compiled results.
 - **Handbook on the web:** all 15 parts and 171 sections; the PDF remains.
 - **New files:** a two-page quick sheet, a short report and one ZIP per technique.
 - **Corrections:** the explanation of `12{,}480` in the handbook, a missing subtitle in the Preamble Guide bibliography example, and a broken link in the Setup Guide.

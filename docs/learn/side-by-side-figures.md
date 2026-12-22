@@ -32,6 +32,22 @@ project/
 
 You should see two panels in one row, labelled **(a) Group A** and **(b) Group B**, with **Figure 1** below them. The last line reads “See panel b of Figure 1.”
 
+## Try it: change the panel width
+
+Predict first: at which width does the second panel drop to a new row?
+
+<div class="try" data-slider="../../assets/examples/side-by-side-" markdown="0">
+<div class="try-controls" hidden>
+<label>Width of each panel <output>0.48\textwidth</output>
+<input type="range" min="0" max="6" step="1" value="3" data-steps="30,40,45,48,49,50,55"></label>
+<label class="try-toggle"><input type="checkbox"> Add an empty line before <code>\hfill</code></label>
+</div>
+<p class="try-verdict" aria-live="polite">At 0.48 the two panels share one row.</p>
+<img class="result" src="../../assets/examples/side-by-side-w48.png" alt="Compiled result: two panels in one row">
+</div>
+
+Each picture is the example above, compiled with that one change. `0.49` still fits; `0.50` plus `0.50` leaves no room for the space in the source.
+
 ## Stacked instead of side by side?
 
 1. Look for an **empty line** before or after `\hfill`. An empty line starts a new paragraph, so the second panel moves down.

@@ -40,9 +40,11 @@ A percent sign starts a comment. Type the response sentence without the backslas
 --8<-- "examples/percent-trap/main.tex"
 ```
 
-The file compiles without an error. The page reads:
+The file compiles without an error. **Before you open the box, predict what the page says.**
 
-![The page reads: We invited 80 students. Of these, 48 replied (60Two follow-up emails were sent.](assets/examples/percent-trap.png){ .result }
+??? question "Show the compiled page"
+
+    ![The page reads: We invited 80 students. Of these, 48 replied (60Two follow-up emails were sent.](assets/examples/percent-trap.png){ .result }
 
 Everything after `%` on that line was ignored. Write `60\%`. **Compiling successfully does not mean the page says what you meant.**
 
@@ -57,6 +59,14 @@ Other characters need the same care:
 | `$` | `\$` |
 
 Save your edited copy. You have a question and a sample description without claiming a result.
+
+<fieldset class="quiz" markdown="0">
+<legend>Quick check</legend>
+<p>Which source starts a new paragraph?</p>
+<label class="no"><input type="radio" name="quiz1"><span>A single line break</span><small>✗ No. LaTeX treats it as a space.</small></label>
+<label class="ok"><input type="radio" name="quiz1"><span>An empty line</span><small>✓ Yes. A blank line ends the paragraph.</small></label>
+<label class="no"><input type="radio" name="quiz1"><span>Several spaces</span><small>✗ No. Extra spaces collapse into one.</small></label>
+</fieldset>
 
 ---
 

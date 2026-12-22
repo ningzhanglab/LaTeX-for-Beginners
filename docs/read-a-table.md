@@ -43,6 +43,14 @@ Too many ampersands can trigger *Extra alignment tab*. Count two per ordinary ro
 
 To use a real table, check the units, sample, controls and standard error method before writing the notes. Save the source alongside your output. When the numbers come from statistical software, see [Tables from a data file](learn/tables-from-software.md).
 
+<fieldset class="quiz" markdown="0">
+<legend>Quick check</legend>
+<p>A table has four columns. How many <code>&amp;</code> belong in a full row?</p>
+<label class="ok"><input type="radio" name="quiz4"><span>Three</span><small>✓ Yes. One between each pair of neighbouring columns.</small></label>
+<label class="no"><input type="radio" name="quiz4"><span>Four</span><small>✗ No. A fourth would start a fifth column and stop the build.</small></label>
+<label class="no"><input type="radio" name="quiz4"><span>Two</span><small>✗ No. That fills only three columns.</small></label>
+</fieldset>
+
 ---
 
 [Put a figure in your paper →](insert-a-figure.md)

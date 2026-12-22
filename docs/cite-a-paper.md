@@ -40,6 +40,14 @@ LaTeX Warning: Citation `smith2099' on page 1 undefined on input line 3.
 
 Save both files with the project. For styles, DOIs and checking a source, see [Manage a bibliography](learn/bibliography.md). The PDF is a reading copy.
 
+<fieldset class="quiz" markdown="0">
+<legend>Quick check</legend>
+<p>Which gives <em>(Example, 2020)</em>, all in parentheses?</p>
+<label class="no"><input type="radio" name="quiz7"><span><code>\citet{example2020}</code></span><small>✗ No. That gives Example (2020), for use inside a sentence.</small></label>
+<label class="ok"><input type="radio" name="quiz7"><span><code>\citep{example2020}</code></span><small>✓ Yes. The p stands for parenthetical.</small></label>
+<label class="no"><input type="radio" name="quiz7"><span><code>\ref{example2020}</code></span><small>✗ No. \ref points to labels, not to bibliography entries.</small></label>
+</fieldset>
+
 ---
 
 [Review and share your work →](review-your-paper.md)
