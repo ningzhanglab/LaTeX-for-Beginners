@@ -1033,7 +1033,7 @@
    "id": "latex.printable",
    "path": "cheatsheet/print/",
    "source": "course/lookup-cheat-sheets.md",
-   "title": "Cheat sheets",
+   "title": "Cheat sheet (PDF)",
    "kind": "reference",
    "level": "all",
    "summary": "Two PDF sheets, with 2 and 12 pages.",
@@ -1790,11 +1790,11 @@
    "latex.templates"
   ],
   "reference": [
+   "latex.printable",
    "latex.cheatsheet",
    "latex.errors",
    "latex.commands",
    "latex.symbols",
-   "latex.printable",
    "latex.setup",
    "latex.from-word",
    "latex.chinese",
