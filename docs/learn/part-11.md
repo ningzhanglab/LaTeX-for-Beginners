@@ -731,10 +731,10 @@ In the standard `article` class, `\appendix` changes section numbers to letters,
 \clearpage
 \appendix
 
-\setcounter{table}{0}
-\renewcommand{\thetable}{A\arabic{table}}
-\setcounter{figure}{0}
-\renewcommand{\thefigure}{A\arabic{figure}}
+\counterwithin{table}{section}
+\renewcommand{\thetable}{\thesection\arabic{table}}
+\counterwithin{figure}{section}
+\renewcommand{\thefigure}{\thesection\arabic{figure}}
 
 \section{Additional Results}
 
@@ -748,7 +748,7 @@ In the standard `article` class, `\appendix` changes section numbers to letters,
 
 **What appears in the PDF** · [page 90](../../01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.pdf#page=90)
 
-The first appendix table is numbered **Table A1**; the next is **Table A2**. The first appendix figure is **Figure A1**.
+The first appendix table is numbered **Table A1**; the next is **Table A2**. The first appendix figure is **Figure A1**. In a second appendix, numbering starts again with **Table B1**.
 
 !!! warning "Common mistake"
     If your journal class already controls appendix numbering, follow the journal template instead of overriding it manually.

@@ -1,0 +1,70 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{graphicx}
+
+\title{[Course]: Problem Set [1]}
+\author{[Your name]}
+\date{[Date]}
+
+\begin{document}
+\maketitle
+
+\section*{Question 1}
+
+\begin{enumerate}[label=(\alph*)]
+  \item We choose $x$ to solve
+    \[
+      \max_{x} \; u(x) - p x .
+    \]
+    The first-order condition is $u'(x) = p$.
+
+  \item With $u(x) = \ln x$,
+    \begin{align*}
+      \frac{1}{x} &= p \\
+      x &= \frac{1}{p} .
+    \end{align*}
+\end{enumerate}
+
+\section*{Question 2}
+
+We estimate
+\begin{equation}
+  y_i = \alpha + \beta x_i + \varepsilon_i .
+  \label{eq:model}
+\end{equation}
+Table~\ref{tab:results} shows the estimate of $\beta$ in
+equation~\eqref{eq:model}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{[Title]}
+  \label{tab:results}
+  \begin{tabular}{lc}
+    \toprule
+                 & (1) \\
+    \midrule
+    Variable     & [0.00] \\
+                 & ([0.00]) \\
+    Observations & [000] \\
+    \bottomrule
+  \end{tabular}
+
+  \medskip
+  \small Note: Standard errors in parentheses.
+\end{table}
+
+% To add a picture, put the file in the same folder and
+% remove the % from these lines:
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.7\linewidth]{my-plot.pdf}
+%   \caption{[Title]}
+%   \label{fig:plot}
+% \end{figure}
+
+\end{document}

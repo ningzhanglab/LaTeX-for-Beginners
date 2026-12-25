@@ -1,0 +1,87 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\onehalfspacing
+
+% One quotation: \says{who}{words}
+\newcommand{\says}[2]{%
+  \begin{quote}
+    ``#2'' (#1)
+  \end{quote}}
+
+\title{[Title]}
+\author{[Your name]}
+\date{[Date]}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+[Question, who you talked to, main finding, limit. Write this last.]
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+[The question, and why it matters.]
+
+\section{Data and method}
+\label{sec:method}
+We interviewed [number] people between [month] and [month, year].
+Table~\ref{tab:people} describes them. All names have been changed.
+[How you chose the people, and how you coded the answers.]
+
+\begin{table}[htbp]
+  \centering
+  \caption{The people we interviewed}
+  \label{tab:people}
+  \begin{tabular}{llcl}
+    \toprule
+    Name       & Work   & Age  & Place \\
+    \midrule
+    {}[Name 1] & [Work] & [00] & [Place] \\
+    {}[Name 2] & [Work] & [00] & [Place] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Findings}
+\label{sec:findings}
+Table~\ref{tab:themes} shows the themes.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Themes in the interviews}
+  \label{tab:themes}
+  \begin{tabularx}{\linewidth}{lXc}
+    \toprule
+    Theme       & What people say & Interviews \\
+    \midrule
+    {}[Theme 1] & [One sentence.] & [0] \\
+    {}[Theme 2] & [One sentence.] & [0] \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{[Theme 1]}
+[What you found.] One person said:
+
+\says{[Name 1]}{[The exact words.]}
+
+[What this shows, and who saw it differently.]
+
+\section{Conclusion}
+[The answer, the limits, the next question.]
+
+\appendix
+\section{Interview questions}
+\begin{enumerate}
+  \item {}[First question?]
+  \item {}[Second question?]
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+
+\newcounter{point}
+\newenvironment{comment}
+  {\refstepcounter{point}\par\bigskip\noindent
+   \textbf{Comment \thepoint.}\itshape\ }
+  {\par}
+\newcommand{\reply}{\par\medskip\noindent\textbf{Reply.}\ }
+
+\begin{document}
+
+\noindent Dear Editor,
+
+\medskip
+\noindent Thank you for the chance to revise our paper.
+We answer each comment below.
+
+\section*{Reviewer 1}
+
+\begin{comment}
+\label{r1:first}
+[Copy the first comment here, complete and unchanged.]
+\end{comment}
+
+\reply [What you did, what came out, and where it is: table, page.]
+The new text reads:
+
+\begin{quote}
+  \color{blue}
+  [The new text from the paper.]
+\end{quote}
+
+\section*{Reviewer 2}
+
+\begin{comment}
+[Copy the comment here.]
+\end{comment}
+
+\reply Please see our reply to Comment~\ref{r1:first}.
+
+\end{document}

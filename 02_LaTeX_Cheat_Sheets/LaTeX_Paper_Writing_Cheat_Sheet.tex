@@ -17,6 +17,7 @@
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage[nopatch=footnote]{microtype}
+\usepackage{textcomp}
 \usepackage{listings}
 \usepackage{float}
 \usepackage{setspace}
@@ -49,6 +50,7 @@
   aboveskip=2.5pt,
   belowskip=2.5pt,
   showstringspaces=false,
+  upquote=true,
   xleftmargin=1pt,
   xrightmargin=1pt
 }
@@ -61,8 +63,8 @@
 % ---------- visual helpers ----------
 \definecolor{rulegray}{gray}{0.72}
 \newcommand{\topichead}[1]{%
-  \vspace{3pt}\noindent\textbf{\large #1}\par\vspace{1pt}%
-  {\color{rulegray}\hrule}\vspace{2pt}}
+  \vspace{3pt}\penalty-50\noindent\textbf{\large #1}\par\nobreak\vspace{1pt}\nobreak%
+  {\color{rulegray}\hrule}\nobreak\vspace{2pt}\nobreak}
 \newcommand{\shead}[1]{\vspace{1pt}\textbf{#1}\par}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 \newcommand{\good}[1]{\textbf{#1}}
@@ -92,7 +94,7 @@
 \usepackage{amsmath,amssymb,mathtools,bm}
 \usepackage{booktabs,threeparttable}
 \usepackage{graphicx,subcaption}
-\usepackage{natbib}
+\usepackage[round]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 \usepackage{setspace}
@@ -106,19 +108,19 @@
 \toprule
 Package & What it does in a paper \\
 \midrule
-\code{geometry} & margins / page size \\
-\code{amsmath} & equations, \code{align}, \code{cases} \\
-\code{amssymb} & extra mathematical symbols \\
-\code{mathtools} & extensions to \code{amsmath} \\
-\code{bm} & bold mathematical symbols \\
-\code{booktabs} & professional horizontal table rules \\
-\code{threeparttable} & table notes below tables \\
-\code{graphicx} & figures and image scaling \\
-\code{subcaption} & multi-panel figures \\
-\code{natbib} & author--year citations \\
-\code{hyperref} & clickable links and references \\
-\code{microtype} & improves line breaking / typography \\
-\code{setspace} & one-half or double spacing \\
+\texttt{geometry} & margins / page size \\
+\texttt{amsmath} & equations, \texttt{align}, \texttt{cases} \\
+\texttt{amssymb} & extra mathematical symbols \\
+\texttt{mathtools} & extensions to \texttt{amsmath} \\
+\texttt{bm} & bold mathematical symbols \\
+\texttt{booktabs} & professional horizontal table rules \\
+\texttt{threeparttable} & table notes below tables \\
+\texttt{graphicx} & figures and image scaling \\
+\texttt{subcaption} & multi-panel figures \\
+\texttt{natbib} & author--year citations \\
+\texttt{hyperref} & clickable links and references \\
+\texttt{microtype} & improves line breaking / typography \\
+\texttt{setspace} & one-half or double spacing \\
 \bottomrule
 \end{tabularx}
 
@@ -142,7 +144,7 @@ Package & What it does in a paper \\
 \usepackage{graphicx,subcaption}
 
 % References and links
-\usepackage{natbib}
+\usepackage[round]{natbib}
 \usepackage[hidelinks]{hyperref}
 
 % Optional conveniences
@@ -243,13 +245,13 @@ Compiled hierarchy:
 Source & Use \\
 \midrule
 blank line & new paragraph \\
-\code{\\} & forced line break; use sparingly \\
-\code{\noindent} & no paragraph indent \\
-\code{\smallskip} & small vertical gap \\
-\code{\medskip} & medium vertical gap \\
-\code{\bigskip} & large vertical gap \\
-\code{\newpage} & immediately start new page \\
-\code{\clearpage} & print pending floats, then new page \\
+\texttt{\textbackslash{}\textbackslash{}} & forced line break; use sparingly \\
+\texttt{\textbackslash{}noindent} & no paragraph indent \\
+\texttt{\textbackslash{}smallskip} & small vertical gap \\
+\texttt{\textbackslash{}medskip} & medium vertical gap \\
+\texttt{\textbackslash{}bigskip} & large vertical gap \\
+\texttt{\textbackslash{}newpage} & immediately start new page \\
+\texttt{\textbackslash{}clearpage} & print pending floats, then new page \\
 \bottomrule
 \end{tabularx}
 
@@ -268,16 +270,16 @@ Draft spacing:
 \toprule
 Source & Compiled \\
 \midrule
-\code{\textbf{important}} & \textbf{important} \\
-\code{\textit{term}} & \textit{term} \\
-\code{\emph{emphasis}} & \emph{emphasis} \\
-\code{\texttt{file.tex}} & \texttt{file.tex} \\
-\code{\underline{text}} & \underline{text} \\
-\code{\textsc{small caps}} & \textsc{small caps} \\
+\texttt{\textbackslash{}textbf\{important\}} & \textbf{important} \\
+\texttt{\textbackslash{}textit\{term\}} & \textit{term} \\
+\texttt{\textbackslash{}emph\{emphasis\}} & \emph{emphasis} \\
+\texttt{\textbackslash{}texttt\{file.tex\}} & \texttt{file.tex} \\
+\texttt{\textbackslash{}underline\{text\}} & \underline{text} \\
+\texttt{\textbackslash{}textsc\{small caps\}} & \textsc{small caps} \\
 \bottomrule
 \end{tabularx}
 
-Usually prefer \code{\emph{}} over underlining.
+Usually prefer \texttt{\textbackslash{}emph\{\}} over underlining.
 
 % ============================================================
 \topichead{8. Quotes, hyphens, dashes, and special characters}
@@ -292,11 +294,11 @@ A result---with a note  % em dash
 
 Special characters:
 \begin{center}
-\code{\%} $\to$ \% \quad
-\code{\$} $\to$ \$ \quad
-\code{\&} $\to$ \& \quad
-\code{\_} $\to$ \_ \quad
-\code{\#} $\to$ \#
+\texttt{\textbackslash{}\%} $\to$ \% \quad
+\texttt{\textbackslash{}\$} $\to$ \$ \quad
+\texttt{\textbackslash{}\&} $\to$ \& \quad
+\texttt{\textbackslash{}\_} $\to$ \_ \quad
+\texttt{\textbackslash{}\#} $\to$ \#
 \end{center}
 
 Nonbreaking space:
@@ -307,7 +309,7 @@ Section~\ref{sec:data}
 Author~(2026)
 \end{lstlisting}
 
-The \code{~} prevents an ugly line break between the word and its number.
+The \texttt{\textasciitilde{}} prevents an ugly line break between the word and its number.
 
 % ============================================================
 \topichead{9. Footnotes and block quotations}
@@ -356,7 +358,7 @@ Table~\ref{tab:summary}
 
 Consistent prefixes save time:
 \begin{center}
-\code{sec:} \quad \code{eq:} \quad \code{tab:} \quad \code{fig:} \quad \code{app:}
+\texttt{sec:} \quad \texttt{eq:} \quad \texttt{tab:} \quad \texttt{fig:} \quad \texttt{app:}
 \end{center}
 
 % ============================================================
@@ -390,13 +392,13 @@ Use displayed math only when the expression deserves visual emphasis.
 \toprule
 Source & Result & Source & Result \\
 \midrule
-\code{x_i} & \(x_i\) & \code{x_{it}} & \(x_{it}\) \\
-\code{x^2} & \(x^2\) & \code{x^{t+1}} & \(x^{t+1}\) \\
-\code{\hat{\theta}} & \(\hat\theta\) & \code{\bar{x}} & \(\bar x\) \\
-\code{\tilde{x}} & \(\tilde x\) & \code{\dot{x}} & \(\dot x\) \\
-\code{\frac{a}{b}} & \(\frac ab\) & \code{\sqrt{x}} & \(\sqrt x\) \\
-\code{\sum_{i=1}^n x_i} & \(\sum_{i=1}^n x_i\) & \code{\prod_{i=1}^n x_i} & \(\prod_{i=1}^n x_i\) \\
-\code{\int_a^b f(x)\,dx} & \(\int_a^b f(x)\,dx\) & \code{\lim_{n\to\infty}} & \(\lim_{n\to\infty}\) \\
+\texttt{x\_i} & \(x_i\) & \texttt{x\_\{it\}} & \(x_{it}\) \\
+\texttt{x\textasciicircum{}2} & \(x^2\) & \texttt{x\textasciicircum{}\{t+1\}} & \(x^{t+1}\) \\
+\texttt{\textbackslash{}hat\{\textbackslash{}theta\}} & \(\hat\theta\) & \texttt{\textbackslash{}bar\{x\}} & \(\bar x\) \\
+\texttt{\textbackslash{}tilde\{x\}} & \(\tilde x\) & \texttt{\textbackslash{}dot\{x\}} & \(\dot x\) \\
+\texttt{\textbackslash{}frac\{a\}\{b\}} & \(\frac ab\) & \texttt{\textbackslash{}sqrt\{x\}} & \(\sqrt x\) \\
+\texttt{\textbackslash{}sum\_\{i=1\}\textasciicircum{}n x\_i} & \(\sum_{i=1}^n x_i\) & \texttt{\textbackslash{}prod\_\{i=1\}\textasciicircum{}n x\_i} & \(\prod_{i=1}^n x_i\) \\
+\texttt{\textbackslash{}int\_a\textasciicircum{}b f(x)\textbackslash{},dx} & \(\int_a^b f(x)\,dx\) & \texttt{\textbackslash{}lim\_\{n\textbackslash{}to\textbackslash{}infty\}} & \(\lim_{n\to\infty}\) \\
 \bottomrule
 \end{tabularx}
 
@@ -408,13 +410,13 @@ Source & Result & Source & Result \\
 \toprule
 Source & Result & Source & Result & Source & Result \\
 \midrule
-\code{\alpha} & \(\alpha\) & \code{\beta} & \(\beta\) & \code{\gamma} & \(\gamma\) \\
-\code{\delta} & \(\delta\) & \code{\theta} & \(\theta\) & \code{\lambda} & \(\lambda\) \\
-\code{\mu} & \(\mu\) & \code{\sigma} & \(\sigma\) & \code{\rho} & \(\rho\) \\
-\code{\phi} & \(\phi\) & \code{\epsilon} & \(\epsilon\) & \code{\omega} & \(\omega\) \\
-\code{\le} & \(\le\) & \code{\ge} & \(\ge\) & \code{\neq} & \(\neq\) \\
-\code{\approx} & \(\approx\) & \code{\in} & \(\in\) & \code{\notin} & \(\notin\) \\
-\code{\to} & \(\to\) & \code{\Rightarrow} & \(\Rightarrow\) & \code{\iff} & \(\iff\) \\
+\texttt{\textbackslash{}alpha} & \(\alpha\) & \texttt{\textbackslash{}beta} & \(\beta\) & \texttt{\textbackslash{}gamma} & \(\gamma\) \\
+\texttt{\textbackslash{}delta} & \(\delta\) & \texttt{\textbackslash{}theta} & \(\theta\) & \texttt{\textbackslash{}lambda} & \(\lambda\) \\
+\texttt{\textbackslash{}mu} & \(\mu\) & \texttt{\textbackslash{}sigma} & \(\sigma\) & \texttt{\textbackslash{}rho} & \(\rho\) \\
+\texttt{\textbackslash{}phi} & \(\phi\) & \texttt{\textbackslash{}epsilon} & \(\epsilon\) & \texttt{\textbackslash{}omega} & \(\omega\) \\
+\texttt{\textbackslash{}le} & \(\le\) & \texttt{\textbackslash{}ge} & \(\ge\) & \texttt{\textbackslash{}neq} & \(\neq\) \\
+\texttt{\textbackslash{}approx} & \(\approx\) & \texttt{\textbackslash{}in} & \(\in\) & \texttt{\textbackslash{}notin} & \(\notin\) \\
+\texttt{\textbackslash{}to} & \(\to\) & \texttt{\textbackslash{}Rightarrow} & \(\Rightarrow\) & \texttt{\textbackslash{}iff} & \(\iff\) \\
 \bottomrule
 \end{tabularx}
 
@@ -426,17 +428,17 @@ Source & Result & Source & Result & Source & Result \\
 \toprule
 Source & Compiled \\
 \midrule
-\code{\mathbf{x}} & \(\mathbf{x}\) \\
-\code{\bm{\theta}} & \(\bm{\theta}\) \\
-\code{\mathbb{R}} & \(\mathbb{R}\) \\
-\code{\mathcal{F}} & \(\mathcal{F}\) \\
-\code{\mathrm{Var}(X)} & \(\mathrm{Var}(X)\) \\
-\code{\operatorname{Cov}(X,Y)} & \(\operatorname{Cov}(X,Y)\) \\
-\code{\text{if } x>0} & \(\text{if }x>0\) \\
+\texttt{\textbackslash{}mathbf\{x\}} & \(\mathbf{x}\) \\
+\texttt{\textbackslash{}bm\{\textbackslash{}theta\}} & \(\bm{\theta}\) \\
+\texttt{\textbackslash{}mathbb\{R\}} & \(\mathbb{R}\) \\
+\texttt{\textbackslash{}mathcal\{F\}} & \(\mathcal{F}\) \\
+\texttt{\textbackslash{}mathrm\{Var\}(X)} & \(\mathrm{Var}(X)\) \\
+\texttt{\textbackslash{}operatorname\{Cov\}(X,Y)} & \(\operatorname{Cov}(X,Y)\) \\
+\texttt{\textbackslash{}text\{if \} x>0} & \(\text{if }x>0\) \\
 \bottomrule
 \end{tabularx}
 
-Use \code{\text{...}} for normal prose inside math mode.
+Use \texttt{\textbackslash{}text\{...\}} for normal prose inside math mode.
 
 % ============================================================
 \topichead{15. Align: the default for multi-line equations}
@@ -457,7 +459,7 @@ A &= B+C, \label{eq:first-demo}\\
   &= F.   \label{eq:last-demo}
 \end{align}
 
-Use \code{align*} when you do not want equation numbers.
+Use \texttt{align*} when you do not want equation numbers.
 
 % ============================================================
 \topichead{16. Long equations: split and aligned}
@@ -523,10 +525,10 @@ f(x)=\begin{cases}a,&x>0,\\b,&\text{otherwise.}\end{cases}
 
 Useful spacing commands:
 \begin{center}
-\code{\,} small \quad
-\code{\;} medium \quad
-\code{\quad} large \quad
-\code{\!} negative thin space
+\texttt{\textbackslash{},} small \quad
+\texttt{\textbackslash{};} medium \quad
+\texttt{\textbackslash{}quad} large \quad
+\texttt{\textbackslash{}!} negative thin space
 \end{center}
 
 Example:
@@ -572,7 +574,7 @@ Variable B & 3.10 & 1.22 & 1,000 \\
 \end{tabular}
 \end{center}
 
-\textbf{Paper default:} prefer \code{booktabs}; avoid vertical rules.
+\textbf{Paper default:} prefer \texttt{booktabs}; avoid vertical rules.
 
 % ============================================================
 \topichead{20. Column alignment and widths}
@@ -580,7 +582,7 @@ Variable B & 3.10 & 1.22 & 1,000 \\
 
 Column letters:
 \begin{center}
-\code{l} = left \quad \code{c} = center \quad \code{r} = right
+\texttt{l} = left \quad \texttt{c} = center \quad \texttt{r} = right
 \end{center}
 
 Fixed-width paragraph column:
@@ -687,7 +689,7 @@ C & 12.30 \\
 \end{tabular}
 \end{lstlisting}
 
-\code{S} aligns numbers around the decimal point automatically.
+\texttt{S} aligns numbers around the decimal point automatically.
 
 % ============================================================
 \topichead{24. Wide tables: scale only when needed}
@@ -711,7 +713,7 @@ If necessary:
 }
 \end{lstlisting}
 
-Or safer with \code{adjustbox}:
+Or safer with \texttt{adjustbox}:
 \begin{lstlisting}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lcccccc}
@@ -833,7 +835,7 @@ Trim order is \textbf{left bottom right top}.
 \end{figure}
 \end{lstlisting}
 
-Inside each panel, use \code{width=\linewidth}.
+Inside each panel, use \texttt{width=\textbackslash{}linewidth}.
 
 % ============================================================
 \topichead{30. Four-panel figure}
@@ -894,12 +896,12 @@ Use the same width for the note and the figure for a clean appearance.
 \toprule
 Option & Meaning \\
 \midrule
-\code{h} & approximately here \\
-\code{t} & top of page \\
-\code{b} & bottom of page \\
-\code{p} & dedicated float page \\
-\code{!} & relax placement restrictions \\
-\code{H} & exactly here; requires \code{float} \\
+\texttt{h} & approximately here \\
+\texttt{t} & top of page \\
+\texttt{b} & bottom of page \\
+\texttt{p} & dedicated float page \\
+\texttt{!} & relax placement restrictions \\
+\texttt{H} & exactly here; requires \texttt{float} \\
 \bottomrule
 \end{tabularx}
 
@@ -924,12 +926,12 @@ To prevent floats from crossing a boundary:
 \toprule
 Source & Typical output \\
 \midrule
-\code{\citet{smith2026}} & Smith (2026) \\
-\code{\citep{smith2026}} & (Smith, 2026) \\
-\code{\citep[p.~5]{smith2026}} & (Smith, 2026, p. 5) \\
-\code{\citeauthor{smith2026}} & Smith \\
-\code{\citeyear{smith2026}} & 2026 \\
-\code{\citealp{smith2026}} & Smith, 2026 \\
+\texttt{\textbackslash{}citet\{smith2026\}} & Smith (2026) \\
+\texttt{\textbackslash{}citep\{smith2026\}} & (Smith, 2026) \\
+\texttt{\textbackslash{}citep[p.\textasciitilde{}5]\{smith2026\}} & (Smith, 2026, p. 5) \\
+\texttt{\textbackslash{}citeauthor\{smith2026\}} & Smith \\
+\texttt{\textbackslash{}citeyear\{smith2026\}} & 2026 \\
+\texttt{\textbackslash{}citealp\{smith2026\}} & Smith, 2026 \\
 \bottomrule
 \end{tabularx}
 
@@ -979,7 +981,7 @@ main.tex
 references.bib
 \end{lstlisting}
 
-Many journals provide their own bibliography style. If so, replace \code{plainnat} with the required style rather than manually formatting entries.
+Many journals provide their own bibliography style. If so, replace \texttt{plainnat} with the required style rather than manually formatting entries.
 
 % ============================================================
 \topichead{36. BibTeX: journal article}
@@ -1053,7 +1055,7 @@ Working paper:
 \href{https://doi.org/10.xxxx/xxxx}{DOI}
 \end{lstlisting}
 
-If a URL causes an overfull line, use \code{\url{...}} rather than typing the URL as ordinary text.
+If a URL causes an overfull line, use \texttt{\textbackslash{}url\{...\}} rather than typing the URL as ordinary text.
 
 % ============================================================
 \topichead{39. Hyperref: PDF metadata}
@@ -1183,22 +1185,19 @@ Then reference it as:
 See Appendix~\ref{app:results}.
 \end{lstlisting}
 
-Place \code{\appendix} after the bibliography if that matches your preferred manuscript order.
+Place \texttt{\textbackslash{}appendix} after the bibliography if that matches your preferred manuscript order.
 
 % ============================================================
 \topichead{45. Appendix equations, tables, and figures}
 % ============================================================
 
-After \code{\appendix}, standard section numbering usually becomes A, B, C, etc. For explicit appendix-style float numbering, you can reset counters:
+Put these lines after \texttt{\textbackslash{}appendix}. Tables become A.1, A.2, and B.1 in the next appendix. Do not reset the counters by hand: with \texttt{hyperref}, links would jump to the wrong table.
 \begin{lstlisting}
-\setcounter{table}{0}
-\renewcommand{\thetable}{A\arabic{table}}
-
-\setcounter{figure}{0}
-\renewcommand{\thefigure}{A\arabic{figure}}
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\counterwithin{equation}{section}
 \end{lstlisting}
 
-For multiple appendix sections, more elaborate numbering may be handled by the journal template.
 
 % ============================================================
 \topichead{46. Large projects: separate files}
@@ -1220,7 +1219,7 @@ paper/
     figure1.pdf
 \end{lstlisting}
 
-Inside \code{main.tex}:
+Inside \texttt{main.tex}:
 \begin{lstlisting}
 \input{sections/intro}
 \input{sections/background}
@@ -1228,7 +1227,7 @@ Inside \code{main.tex}:
 \input{sections/results}
 \end{lstlisting}
 
-No \code{\begin{document}} is needed inside the imported section files.
+No \texttt{\textbackslash{}begin\{document\}} is needed inside the imported section files.
 
 % ============================================================
 \topichead{47. input vs. include}
@@ -1238,12 +1237,12 @@ No \code{\begin{document}} is needed inside the imported section files.
 \toprule
 Command & Practical use \\
 \midrule
-\code{\input{file}} & insert content exactly here; best default for paper sections/tables \\
-\code{\include{file}} & starts on a new page and creates auxiliary files; useful for book-like projects \\
+\texttt{\textbackslash{}input\{file\}} & insert content exactly here; best default for paper sections/tables \\
+\texttt{\textbackslash{}include\{file\}} & starts on a new page and creates auxiliary files; useful for book-like projects \\
 \bottomrule
 \end{tabularx}
 
-For most research manuscripts, \code{\input} is simpler.
+For most research manuscripts, \texttt{\textbackslash{}input} is simpler.
 
 % ============================================================
 \topichead{48. Reusable custom commands}
@@ -1421,7 +1420,7 @@ End of results discussion.
 \section{Robustness}
 \end{lstlisting}
 
-If you instead use \code{[H]} everywhere, page layout often becomes worse.
+If you instead use \texttt{[H]} everywhere, page layout often becomes worse.
 
 % ============================================================
 \topichead{57. Text sizes inside tables and figures}
@@ -1429,10 +1428,10 @@ If you instead use \code{[H]} everywhere, page layout often becomes worse.
 
 From larger to smaller:
 \begin{center}
-\code{\normalsize}\quad
-\code{\small}\quad
-\code{\footnotesize}\quad
-\code{\scriptsize}
+\texttt{\textbackslash{}normalsize}\quad
+\texttt{\textbackslash{}small}\quad
+\texttt{\textbackslash{}footnotesize}\quad
+\texttt{\textbackslash{}scriptsize}
 \end{center}
 
 Example:
@@ -1444,7 +1443,7 @@ Example:
 \end{table}
 \end{lstlisting}
 
-Avoid \code{\tiny} in a main paper unless there is no reasonable alternative.
+Avoid \texttt{\textbackslash{}tiny} in a main paper unless there is no reasonable alternative.
 
 % ============================================================
 \topichead{58. Centering: environment vs. command}
@@ -1465,7 +1464,7 @@ Centered text.
 \end{center}
 \end{lstlisting}
 
-Inside a float, \code{\centering} is generally cleaner than nesting a \code{center} environment.
+Inside a float, \texttt{\textbackslash{}centering} is generally cleaner than nesting a \texttt{center} environment.
 
 % ============================================================
 \topichead{59. Minipage for side-by-side text or notes}
@@ -1501,7 +1500,7 @@ If a particular phrase should stay together:
 \mbox{New York}
 \end{lstlisting}
 
-Use \code{\mbox} sparingly because it disables line breaking inside the box.
+Use \texttt{\textbackslash{}mbox} sparingly because it disables line breaking inside the box.
 
 % ============================================================
 \topichead{61. Common table / figure caption pattern}
@@ -1512,7 +1511,7 @@ Use \code{\mbox} sparingly because it disables line breaking inside the box.
 \label{tab:descriptive-name}
 \end{lstlisting}
 
-Put \code{\label} immediately after \code{\caption} for tables and figures. This avoids cross-reference errors.
+Put \texttt{\textbackslash{}label} immediately after \texttt{\textbackslash{}caption} for tables and figures. This avoids cross-reference errors.
 
 % ============================================================
 \topichead{62. A clean table-note convention}
@@ -1553,7 +1552,7 @@ Figures~\ref{fig:a}--\ref{fig:c}
 Sections~\ref{sec:data} and~\ref{sec:results}
 \end{lstlisting}
 
-The double hyphen \code{--} renders an en dash for a range.
+The double hyphen \texttt{-{}-{}} renders an en dash for a range.
 
 % ============================================================
 \topichead{65. Equation references inside prose}
@@ -1566,7 +1565,7 @@ Using \eqref{eq:first} and \eqref{eq:second},
 we obtain ...
 \end{lstlisting}
 
-Use \code{\eqref} rather than manually typing parentheses around \code{\ref}.
+Use \texttt{\textbackslash{}eqref} rather than manually typing parentheses around \texttt{\textbackslash{}ref}.
 
 % ============================================================
 \topichead{66. Text inside equations}
@@ -1614,16 +1613,16 @@ These characters have a special meaning in LaTeX source. To print them literally
 \toprule
 Character & Type this & Why it is special \\
 \midrule
-\# & \code{\#} & macro parameter character \\
-\$ & \code{\$} & starts / ends inline math \\
-\% & \code{\%} & starts a comment; rest of source line is ignored \\
-\& & \code{\&} & column / alignment separator \\
-\_ & \code{\_} & subscript in math mode \\
-\{ & \code{\{} & begins a group / command argument \\
-\} & \code{\}} & ends a group / command argument \\
-\textasciitilde & \code{\textasciitilde} & \code{~} itself means a nonbreaking space \\
-\textasciicircum & \code{\textasciicircum} & \code{^} is superscript syntax in math \\
-\textbackslash & \code{\textbackslash} & begins a LaTeX command \\
+\# & \texttt{\textbackslash{}\#} & macro parameter character \\
+\$ & \texttt{\textbackslash{}\$} & starts / ends inline math \\
+\% & \texttt{\textbackslash{}\%} & starts a comment; rest of source line is ignored \\
+\& & \texttt{\textbackslash{}\&} & column / alignment separator \\
+\_ & \texttt{\textbackslash{}\_} & subscript in math mode \\
+\{ & \texttt{\textbackslash{}\{} & begins a group / command argument \\
+\} & \texttt{\textbackslash{}\}} & ends a group / command argument \\
+\textasciitilde & \texttt{\textbackslash{}textasciitilde} & \texttt{\textasciitilde{}} itself means a nonbreaking space \\
+\textasciicircum & \texttt{\textbackslash{}textasciicircum} & \texttt{\textasciicircum{}} is superscript syntax in math \\
+\textbackslash & \texttt{\textbackslash{}textbackslash} & begins a LaTeX command \\
 \bottomrule
 \end{tabularx}
 
@@ -1643,7 +1642,7 @@ Figure \#2
 \topichead{69. Literal code, filenames, URLs, and special text}
 % ============================================================
 
-For a short literal string, \code{\verb} is often easier than escaping every character:
+For a short literal string, \texttt{\textbackslash{}verb} is often easier than escaping every character:
 \begin{lstlisting}
 \verb|data_final_v2.csv|
 \verb|beta_hat = x_1/x_2|
@@ -1655,7 +1654,7 @@ For URLs and paths:
 \path{tables/main_results_v3.tex}
 \end{lstlisting}
 
-These commands handle many special characters for you. Do \textbf{not} use \code{\verb} inside section titles, captions, footnotes, or other command arguments.
+These commands handle many special characters for you. Do \textbf{not} use \texttt{\textbackslash{}verb} inside section titles, captions, footnotes, or other command arguments.
 
 For literal angle brackets in prose, use:
 \begin{lstlisting}
@@ -1670,13 +1669,13 @@ For literal angle brackets in prose, use:
 \toprule
 Want & Type & Compiled idea \\
 \midrule
-English quotes & \code{``quoted text''} & ``quoted text'' \\
-Hyphen & \code{high-frequency} & high-frequency \\
-Number range & \code{1990--2000} & 1990--2000 \\
-Em dash & \code{result---however} & result---however \\
-Ellipsis & \code{\ldots} & \ldots \\
-No line break & \code{Table~\ref{tab:main}} & keep label with number \\
-Forced normal space & \code{Dr.\ Smith} & prevents sentence-sized spacing \\
+English quotes & \texttt{\textasciigrave{}\textasciigrave{}quoted text\textquotesingle{}\textquotesingle{}} & ``quoted text'' \\
+Hyphen & \texttt{high-{}frequency} & high-frequency \\
+Number range & \texttt{1990-{}-{}2000} & 1990--2000 \\
+Em dash & \texttt{result-{}-{}-{}however} & result---however \\
+Ellipsis & \texttt{\textbackslash{}ldots} & \ldots \\
+No line break & \texttt{Table\textasciitilde{}\textbackslash{}ref\{tab:main\}} & keep label with number \\
+Forced normal space & \texttt{Dr.\textbackslash{} Smith} & prevents sentence-sized spacing \\
 \bottomrule
 \end{tabularx}
 
@@ -1690,7 +1689,7 @@ Dr.\ Smith
 U.S.\ data
 \end{lstlisting}
 
-Plain LaTeX source using \code{`` ''}, \code{--}, and \code{---} is usually more portable than pasted typographic quote or dash characters.
+Plain LaTeX source using \texttt{\textasciigrave{}\textasciigrave{} \textquotesingle{}\textquotesingle{}}, \texttt{-{}-{}}, and \texttt{-{}-{}-{}} is usually more portable than pasted typographic quote or dash characters.
 
 % ============================================================
 \topichead{71. Common writing mistakes in LaTeX papers}
@@ -1700,16 +1699,16 @@ Plain LaTeX source using \code{`` ''}, \code{--}, and \code{---} is usually more
 \toprule
 Avoid & Prefer \\
 \midrule
-\code{\\} after every paragraph & blank line between paragraphs \\
+\texttt{\textbackslash{}\textbackslash{}} after every paragraph & blank line between paragraphs \\
 repeated line breaks for vertical space & sectioning or controlled spacing \\
-\code{$$ ... $$} & \code{\[ ... \]} or \code{equation} \\
-\code{$for all x$} & \code{\text{for all } x} inside math \\
-manual ``Figure 3'' & \code{Figure~\ref{fig:key}} \\
-manual ``Table 2'' & \code{Table~\ref{tab:key}} \\
-label before figure/table caption & \code{\caption} then \code{\label} \\
+\texttt{\$\$ ... \$\$} & \texttt{\textbackslash{}[ ... \textbackslash{}]} or \texttt{equation} \\
+\texttt{\$for all x\$} & \texttt{\textbackslash{}text\{for all \} x} inside math \\
+manual ``Figure 3'' & \texttt{Figure\textasciitilde{}\textbackslash{}ref\{fig:key\}} \\
+manual ``Table 2'' & \texttt{Table\textasciitilde{}\textbackslash{}ref\{tab:key\}} \\
+label before figure/table caption & \texttt{\textbackslash{}caption} then \texttt{\textbackslash{}label} \\
 shrinking a whole table immediately & fix columns / headings first \\
-using \code{[H]} for every float & start with \code{[htbp]} \\
-spaces to align text & table, \code{align}, or proper environments \\
+using \texttt{[H]} for every float & start with \texttt{[htbp]} \\
+spaces to align text & table, \texttt{align}, or proper environments \\
 manual bibliography entries for a large paper & BibTeX / BibLaTeX database \\
 \bottomrule
 \end{tabularx}
@@ -1734,11 +1733,11 @@ where $\theta$ denotes the parameter vector.
 
 \textbf{Common mistakes:}
 \begin{itemize}
-\item Use \code{\text{...}} for ordinary words inside math.
-\item Use built-in operators such as \code{\log}, \code{\exp}, \code{\sin}, and \code{\max}; do not type them as ordinary italic letters.
-\item Do not mix unmatched \code{$}, \code{\(}, \code{\)}, \code{\[}, or \code{\]} delimiters.
+\item Use \texttt{\textbackslash{}text\{...\}} for ordinary words inside math.
+\item Use built-in operators such as \texttt{\textbackslash{}log}, \texttt{\textbackslash{}exp}, \texttt{\textbackslash{}sin}, and \texttt{\textbackslash{}max}; do not type them as ordinary italic letters.
+\item Do not mix unmatched \texttt{\$}, \texttt{\textbackslash{}(}, \texttt{\textbackslash{})}, \texttt{\textbackslash{}[}, or \texttt{\textbackslash{}]} delimiters.
 \item Avoid putting long prose inside display math just to center it.
-\item Put \code{\label} inside the numbered equation environment you want to reference.
+\item Put \texttt{\textbackslash{}label} inside the numbered equation environment you want to reference.
 \end{itemize}
 
 \topichead{73. Common compile sequence with BibTeX}
@@ -1785,24 +1784,24 @@ Symptom & Check first \\
 \midrule
 Undefined control sequence & typo, wrong command name, or missing package \\
 Missing \$ inserted & math command / underscore / caret outside math mode \\
-Extra alignment tab \& & unescaped \code{&} or too many table/alignment columns \\
+Extra alignment tab \& & unescaped \texttt{\&} or too many table/alignment columns \\
 Missing \} inserted & unmatched brace, often earlier than the reported line \\
 Runaway argument? & missing closing brace or environment end \\
-Environment mismatch & wrong / missing \code{\end{...}} \\
-Reference shows \code{??} & compile again; verify unique label and \code{\ref} key \\
-Citation shows \code{?} & wrong citation key, missing \texttt{.bib}, or BibTeX pass \\
-Multiply-defined label & same \code{\label} used more than once \\
-File \code{...sty} not found & package not installed / wrong package name \\
-File \code{...} not found & image/input path, capitalization, or extension \\
-Overfull \code{\hbox} & long URL, equation, table, or unbreakable text \\
-Underfull \code{\hbox} & awkward line stretching; often only a warning \\
+Environment mismatch & wrong / missing \texttt{\textbackslash{}end\{...\}} \\
+Reference shows \texttt{??} & compile again; verify unique label and \texttt{\textbackslash{}ref} key \\
+Citation shows \texttt{?} & wrong citation key, missing \texttt{.bib}, or BibTeX pass \\
+Multiply-defined label & same \texttt{\textbackslash{}label} used more than once \\
+File \texttt{...sty} not found & package not installed / wrong package name \\
+File \texttt{...} not found & image/input path, capitalization, or extension \\
+Overfull \texttt{\textbackslash{}hbox} & long URL, equation, table, or unbreakable text \\
+Underfull \texttt{\textbackslash{}hbox} & awkward line stretching; often only a warning \\
 Float(s) lost / misplaced & float nested illegally or placement too restrictive \\
 \bottomrule
 \end{tabularx}
 
 \textbf{Best debugging rule: fix the \emph{first} reported LaTeX error first.} Later errors are often consequences of that first one.
 
-\textbf{If an error seems unrelated to the reported line:} inspect several lines \emph{above} it for an unescaped percent sign, unmatched \code{$}, missing brace, or missing \code{\end{...}}.
+\textbf{If an error seems unrelated to the reported line:} inspect several lines \emph{above} it for an unescaped percent sign, unmatched \texttt{\$}, missing brace, or missing \texttt{\textbackslash{}end\{...\}}.
 
 % ============================================================
 \topichead{76. Overfull lines: safe fixes}
@@ -1813,9 +1812,9 @@ For URLs:
 \url{https://very-long-address.example/...}
 \end{lstlisting}
 
-For equations: use \code{align}, \code{split}, or \code{multline} rather than shrinking the font.
+For equations: use \texttt{align}, \texttt{split}, or \texttt{multline} rather than shrinking the font.
 
-For tables: shorten headings, use \code{tabularx}, reduce columns, or move a very wide table to landscape.
+For tables: shorten headings, use \texttt{tabularx}, reduce columns, or move a very wide table to landscape.
 
 Last-resort local relaxation:
 \begin{lstlisting}
@@ -1830,19 +1829,19 @@ A difficult paragraph ...
 
 Try, in this order:
 \begin{enumerate}
-\item use \code{[htbp]};
+\item use \texttt{[htbp]};
 \item reduce the float's size;
 \item move its source slightly earlier;
-\item use \code{\FloatBarrier} at a logical boundary;
-\item use \code{\clearpage} before an appendix or references if appropriate.
+\item use \texttt{\textbackslash{}FloatBarrier} at a logical boundary;
+\item use \texttt{\textbackslash{}clearpage} before an appendix or references if appropriate.
 \end{enumerate}
 
-Avoid solving every float problem with \code{[H]}.
+Avoid solving every float problem with \texttt{[H]}.
 
 % ============================================================
 \topichead{78. Multi-file paper skeleton}
 
-Create one \code{.tex} file per input in \code{sections/} and add \code{references.bib}.
+Create one \texttt{.tex} file per input in \texttt{sections/} and add \texttt{references.bib}.
 % ============================================================
 
 \begin{lstlisting}
@@ -1851,7 +1850,7 @@ Create one \code{.tex} file per input in \code{sections/} and add \code{referenc
 \usepackage{amsmath,amssymb,mathtools,bm}
 \usepackage{booktabs,threeparttable}
 \usepackage{graphicx,subcaption}
-\usepackage{natbib}
+\usepackage[round]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 \usepackage{setspace}
@@ -1907,16 +1906,16 @@ One-paragraph abstract.
 \toprule
 Task & Package \\
 \midrule
-Landscape pages & \code{pdflscape} \\
-Float barriers & \code{placeins} \\
-Exact float placement & \code{float} \\
-Decimal alignment & \code{siunitx} \\
-Fit wide object to page & \code{adjustbox} \\
-Multiple table rows & \code{multirow} \\
-Better lists & \code{enumitem} \\
-Colored draft notes & \code{xcolor} \\
-Line numbers & \code{lineno} \\
-Subfigures & \code{subcaption} \\
+Landscape pages & \texttt{pdflscape} \\
+Float barriers & \texttt{placeins} \\
+Exact float placement & \texttt{float} \\
+Decimal alignment & \texttt{siunitx} \\
+Fit wide object to page & \texttt{adjustbox} \\
+Multiple table rows & \texttt{multirow} \\
+Better lists & \texttt{enumitem} \\
+Colored draft notes & \texttt{xcolor} \\
+Line numbers & \texttt{lineno} \\
+Subfigures & \texttt{subcaption} \\
 \bottomrule
 \end{tabularx}
 
@@ -1961,7 +1960,7 @@ _                ^
 \topichead{81. What to memorize vs. look up}
 % ============================================================
 
-\textbf{Memorize:} sections, text emphasis, math mode, subscripts/superscripts, \code{frac}, \code{align}, \code{label/ref}, basic tables, basic figures, \code{caption}, \code{citet/citep}, \code{input}, and \code{appendix}.
+\textbf{Memorize:} sections, text emphasis, math mode, subscripts/superscripts, \texttt{frac}, \texttt{align}, \texttt{label/ref}, basic tables, basic figures, \texttt{caption}, \texttt{citet/citep}, \texttt{input}, and \texttt{appendix}.
 
 \medskip
 \textbf{Look up when needed:} complex multi-panel tables, unusual symbols, custom theorem numbering, journal-specific classes, landscape material, long tables, TikZ, bibliography-style edge cases, and specialized submission formatting.
@@ -1978,7 +1977,7 @@ Before sending a draft, check:
 \begin{itemize}
 \item every figure and table is referenced in the text;
 \item captions and notes explain what the reader needs;
-\item no references or citations show \code{??} or \code{?};
+\item no references or citations show \texttt{??} or \texttt{?};
 \item no visible TODO / FIXME notes remain;
 \item figure fonts are readable at 100\% PDF zoom;
 \item tables do not run outside margins;
