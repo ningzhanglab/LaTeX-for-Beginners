@@ -1,0 +1,40 @@
+\documentclass[12pt, a4paper]{ctexart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{caption}
+
+\title{收入更高的国家，人是否更长寿？}
+\author{你的名字}
+\date{2026年12月}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本文使用142个国家的数据，比较收入与预期寿命。
+\end{abstract}
+
+\section{引言}
+收入更高的国家，预期寿命往往更长。
+表~\ref{tab:main}列出了主要结果。
+
+\begin{table}[htbp]
+  \centering
+  \caption{收入与预期寿命}
+  \label{tab:main}
+  \begin{tabular}{lc}
+    \toprule
+     & 预期寿命（年） \\
+    \midrule
+    人均收入的对数 & 8.41 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+回归方程为
+\[
+  y_{it} = \beta x_{it} + \mu_i + \lambda_t + \varepsilon_{it}.
+\]
+
+\end{document}

@@ -1,0 +1,57 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[round]{natbib}
+
+\title{Income and Life Expectancy}
+\author{A. Student}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+Countries differ widely in income \citep{mrw1992}.
+In our data, 50\% of all observations are below 60.7 years.
+The outcome variable is \texttt{life\_exp}.
+
+\section{Data}
+Figure~\ref{fig:scatter} shows 142 countries in 2007.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.6\linewidth]{income-life.pdf}
+  \caption{Income and life expectancy in 2007}
+  \label{fig:scatter}
+\end{figure}
+
+\section{Results}
+We estimate
+\begin{equation}
+  y_{it} = \alpha + \beta x_{it} + \varepsilon_{it},
+  \label{eq:model}
+\end{equation}
+where $y_{it}$ is life expectancy in country $i$ and year $t$,
+and $x_{it}$ is log GDP per person. Table~\ref{tab:main}
+reports $\beta$ from equation~\eqref{eq:model}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Income and life expectancy}
+  \label{tab:main}
+  \begin{tabular}{lcc}
+    \toprule
+                    & (1)    & (2)    \\
+    \midrule
+    Log GDP         & 8.41   & 9.77   \\
+                    & (0.36) & (0.73) \\
+    Country effects & No     & Yes    \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

@@ -4678,10 +4678,10 @@ In the standard \code{article} class, \code{\textbackslash appendix} changes sec
 \clearpage
 \appendix
 
-\setcounter{table}{0}
-\renewcommand{\thetable}{A\arabic{table}}
-\setcounter{figure}{0}
-\renewcommand{\thefigure}{A\arabic{figure}}
+\counterwithin{table}{section}
+\renewcommand{\thetable}{\thesection\arabic{table}}
+\counterwithin{figure}{section}
+\renewcommand{\thefigure}{\thesection\arabic{figure}}
 
 \section{Additional Results}
 
@@ -4694,7 +4694,7 @@ In the standard \code{article} class, \code{\textbackslash appendix} changes sec
 \end{lstlisting}
 
 \resulthead
-The first appendix table is numbered \textbf{Table A1}; the next is \textbf{Table A2}. The first appendix figure is \textbf{Figure A1}.
+The first appendix table is numbered \textbf{Table A1}; the next is \textbf{Table A2}. The first appendix figure is \textbf{Figure A1}. In a second appendix, numbering starts again with \textbf{Table B1}.
 
 \warning{If your journal class already controls appendix numbering, follow the journal template instead of overriding it manually.}
 

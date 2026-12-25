@@ -1,0 +1,61 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{booktabs}
+\usepackage{appendixnumberbeamer}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\title{[Title]}
+\author{[Your name]}
+\institute{[Your university]}
+\date{[Date]}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{[The question]}
+  \begin{itemize}
+    \item One fact that makes people curious
+    \item One sentence with your question
+    \pause
+    \item One sentence with your answer
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{[What the picture shows, as a sentence]}
+  \centering
+  % Put your picture in the same folder and use this line:
+  % \includegraphics[height=0.75\textheight]{my-plot.pdf}
+  [Picture]
+\end{frame}
+
+\begin{frame}{[The main result, as a sentence]}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+                    & (1)    & (2) \\
+    \midrule
+    Your variable   & [0.00] & [0.00] \\
+    \bottomrule
+  \end{tabular}
+
+  \bigskip
+  \hyperlink{backup}{\beamergotobutton{Full table}}
+\end{frame}
+
+\begin{frame}{[What to remember]}
+  \begin{enumerate}
+    \item The answer
+    \item The limit
+  \end{enumerate}
+\end{frame}
+
+\appendix
+
+\begin{frame}[label=backup]{Backup: full table}
+  [Full table for questions]
+\end{frame}
+
+\end{document}
