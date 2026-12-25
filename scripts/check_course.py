@@ -33,7 +33,7 @@ def check_downloads(compile_projects):
 
 def check_repository_links():
     # A successful site build can mask links to ignored inputs on GitHub.
-    generated = {"setup.md", "about/contributing.md"}
+    generated = {"about/contributing.md"}
     for page in DOCS.rglob("*.md"):
         relative = page.relative_to(DOCS).as_posix()
         if relative in generated:
@@ -47,8 +47,7 @@ def check_repository_links():
             assert path.is_file(), (page, target)
             if path.is_relative_to(DOCS):
                 dest = path.relative_to(DOCS).as_posix()
-                assert dest not in generated and not dest.startswith(("files/", "assets/thumbs/")), (page, target)
-    assert not re.search(r"`+\d+(?:–\d+)?[,. ]", (DOCS / "go-deeper.md").read_text())
+                assert dest not in generated and not dest.startswith("files/"), (page, target)
 
 
 def check_handbook_pages():
@@ -93,12 +92,15 @@ def check_lessons():
             assert path.exists(), (fn, link)
     index = (DOCS / "learn/index.md").read_text()
     assert "**15 parts**" in index and "**171 short sections**" in index
-    for page, key in [("first-document", "minimal"), ("cite-a-paper", "paper"),
-                      ("read-an-equation", "minimal")]:
-        lines = re.search(r"~~~latex\n(.*?)\n~~~", (DOCS / (page + ".md")).read_text(), re.S)[1]
-        source = (ROOT / "03_LaTeX_Templates" / (TEMPLATES[key][0] + ".tex")).read_text()
-        assert lines in source, page
-    print("Lesson links, handbook and source excerpts passed")
+    sources = {p.name for p in (ROOT / "course").glob("*.md")}
+    for fn in (ROOT / "course").glob("*.md"):
+        text = fn.read_text()
+        assert "Draft for review" not in text, fn
+        for link in re.findall(r'\]\(([^)\s]+)\)', text):
+            if not link.startswith(("#", "https:", "http:", "mailto:")):
+                target = link.split("#")[0]
+                assert target in sources or (fn.parent / target).is_file(), (fn, link)
+    print("Lesson links and handbook passed")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

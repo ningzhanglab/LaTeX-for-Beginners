@@ -2,7 +2,7 @@
 title: "Part 9. Figures and Graphics"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 9. Figures and Graphics
 

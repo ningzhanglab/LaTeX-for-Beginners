@@ -2,7 +2,7 @@
 title: "Part 13. Common Mistakes and Debugging"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 13. Common Mistakes and Debugging
 

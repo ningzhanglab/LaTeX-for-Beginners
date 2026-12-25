@@ -6,11 +6,11 @@ Use **Overleaf** if you are new, use a managed computer, or collaborate online. 
 
 ## Can I just look at the result?
 
-Yes. [Read the first example](../first-document.md) and compare the two PDF excerpts. To edit later, keep the entire project folder.
+Yes. [Read the first example](https://ningzhanglab.github.io/LaTeX-for-Beginners/first-document/) and compare the file with the page. To edit later, keep the entire project folder.
 
 ## Do I need Git or GitHub?
 
-No. Download the files as a ZIP, or use the **Downloads** page. Learn Git later if your research workflow benefits from it.
+No. Download the files as a ZIP, or take one from [Templates](https://ningzhanglab.github.io/LaTeX-for-Beginners/templates/). Learn Git later if your research workflow benefits from it.
 
 ## Which engine should I use: pdfLaTeX, XeLaTeX, or LuaLaTeX?
 
@@ -18,7 +18,7 @@ All templates here use **pdfLaTeX**. Choose XeLaTeX or LuaLaTeX only when you ne
 
 ## Why does my reference or citation show `??` or `?`?
 
-LaTeX needs more than one pass to resolve references. Compile again. For citations check the key and run the [BibTeX build](../learn/troubleshooting.md#bibliography). See [Troubleshooting](../learn/troubleshooting.md).
+LaTeX needs more than one pass to resolve references. Compile again. For citations check the key and run the [BibTeX build](https://ningzhanglab.github.io/LaTeX-for-Beginners/learn/troubleshooting/#bibliography). See [Troubleshooting](https://ningzhanglab.github.io/LaTeX-for-Beginners/learn/troubleshooting/).
 
 ## BibTeX or biblatex?
 

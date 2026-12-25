@@ -2,7 +2,7 @@
 title: "Part 4. Equations in an Academic Paper"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 4. Equations in an Academic Paper
 

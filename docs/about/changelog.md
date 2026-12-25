@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2026-12-24
+
+- **New course:** 31 short lessons that each answer one question, for papers and homework in economics and the social sciences. Every example is complete and compiles.
+- **Three ways to look things up:** by task, by error message or symptom, and by the line you see in a file.
+- **A project:** a complete paper in six steps, with starting files for each step.
+- **Templates:** homework, a paper with data, a paper with interviews, slides, a reply to reviewers, a thesis and a paper in Chinese.
+- **Exercises in the page:** fill in a line, put lines in order, and watch how a table is built.
+- **Earlier addresses** still open. The handbook is now under Reference.
+
 ## 2026-12-21
 
 - **Learning paths:** quick start, nine Beginner lessons, six Intermediate and seven Advanced topics, each with a compiled example.

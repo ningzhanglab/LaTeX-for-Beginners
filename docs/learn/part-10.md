@@ -2,7 +2,7 @@
 title: "Part 10. Cross-References, Footnotes, Links, and Citations"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 10. Cross-References, Footnotes, Links, and Citations
 

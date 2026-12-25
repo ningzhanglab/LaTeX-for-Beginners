@@ -385,7 +385,7 @@ def build():
         title = inline(part_title, "part %d" % p).replace("`", "")
         blurb = BLURBS[p - 1]
         md = ["---\ntitle: \"Part %d. %s\"\n---\n" % (p, title.replace('"', "'")),
-              "[Learn](index.md) / Handbook\n", "# Part %d. %s\n" % (p, title), "*%s*\n" % blurb,
+              "[The handbook](index.md)\n", "# Part %d. %s\n" % (p, title), "*%s*\n" % blurb,
               "This page follows Part %d of the [Beginner Handbook (PDF)](%s#page=%d). "
               "Source code is shown here; the PDF shows what it compiles to.\n" % (p, PDF_LINK, pages[number + 1])]
         lead = convert(lead, pages[number + 1], "part %d" % p)

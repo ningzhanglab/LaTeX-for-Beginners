@@ -2,7 +2,7 @@
 title: "Part 11. Research Paper-Writing Patterns You Will Actually Reuse"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 11. Research Paper-Writing Patterns You Will Actually Reuse
 

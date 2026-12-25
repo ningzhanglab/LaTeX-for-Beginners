@@ -2,7 +2,7 @@
 title: "Part 5. Small Commands and Layout Tricks You Will Use Constantly"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 5. Small Commands and Layout Tricks You Will Use Constantly
 

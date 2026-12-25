@@ -2,7 +2,7 @@
 title: "Part 6. Gap Check: More Small Commands Beginners Commonly Miss"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 6. Gap Check: More Small Commands Beginners Commonly Miss
 

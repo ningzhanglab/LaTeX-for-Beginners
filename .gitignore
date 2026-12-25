@@ -21,11 +21,8 @@
 site/
 .cache/
 docs/files/
-docs/assets/thumbs/
-docs/setup.md
 docs/econ101.catalog.json
 docs/about/contributing.md
 
 # Local course checks
-/previews/
 __pycache__/

@@ -1,0 +1,13 @@
+{
+ "learn/path/": "latex.overview",
+ "learn/float-placement/": "latex.side-by-side",
+ "learn/biblatex/": "latex.bibliography",
+ "learn/reproducible-builds/": "latex.write-together",
+ "examples/": "latex.short-report",
+ "examples/short-report/": "latex.short-report",
+ "topics/": "latex.cheatsheet",
+ "downloads/": "latex.templates",
+ "resources/": "latex.overview",
+ "go-deeper/": "latex.handbook",
+ "reference/commands/": "latex.commands"
+}

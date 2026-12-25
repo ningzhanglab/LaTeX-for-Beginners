@@ -25,7 +25,7 @@ def check(site=ROOT / "site"):
         assert target.is_file(), (key, "missing page", page)
         if anchor:
             assert target.read_text().count('id="%s"' % anchor) == 1, (key, "missing anchor", anchor)
-    assert set(data["paths"]) == {"quick", "beginner", "intermediate", "advanced"}
+    assert set(data["paths"]) == {"quick", "beginner", "intermediate", "advanced", "examples", "templates", "reference"}
     for name, ids in data["paths"].items():
         assert ids and len(ids) == len(set(ids)) and all(i in items for i in ids), name
     print("Catalog passed:", len(items), "items")

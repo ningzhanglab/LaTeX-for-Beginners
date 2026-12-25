@@ -2,7 +2,7 @@
 title: "Part 14. Complete Beginner Templates"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 14. Complete Beginner Templates
 

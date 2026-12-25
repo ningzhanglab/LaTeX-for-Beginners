@@ -2,29 +2,33 @@
 
 Turn a seminar draft into a paper with a title, a table, a figure and references.
 
-**[See your first PDF →](docs/first-document.md)**
+**[Open the course →](https://econ101.net/latex/)**
 
-Read the example here without an account or installation. If you want to edit, work in a copy.
+A self-study tutorial for economics and the social sciences, and a reference you can open at any time. Read it without an account or installation.
 
 [![Minimal PDF showing My First LaTeX Document with Your Name beneath it](docs/assets/course/title.png)](03_LaTeX_Templates/LaTeX_Template_01_Minimal.pdf)
 
-Change `Your Name` in the author line and rebuild. The name changes directly below the title.
+## Where to start
 
-## Getting Started
+| You want | Open |
+|---|---|
+| To make your first page | [How do I make my first page?](course/lesson-0-get-started.md) |
+| To write or change something | [I want to ...](course/lookup-i-want-to.md) |
+| To repair an error | [Something went wrong](course/lookup-something-went-wrong.md) |
+| To understand a line in a file | [What does this line mean?](course/lookup-what-does-this-mean.md) |
+| A file to start from | [Templates](course/lookup-templates.md) |
 
-[Choose a path](docs/learn/index.md): quick start, Beginner, Intermediate and Advanced.
+## What the course contains
 
-Beginner: [First PDF](docs/first-document.md) · [Text](docs/write-a-paragraph.md) · [First error](docs/learn/first-error.md) · [Equation](docs/read-an-equation.md) · [Table](docs/read-a-table.md) · [Figure](docs/insert-a-figure.md) · [Numbers](docs/learn/cross-references.md) · [Citation](docs/cite-a-paper.md) · [Review](docs/review-your-paper.md)
-
-Look something up: [Topics](docs/topics/index.md) · [Commands](docs/reference/commands.md) · [Examples](docs/examples/index.md)
-
-## Go Deeper
-
-[Study by topic](docs/go-deeper.md) or read the [complete handbook](01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.pdf). The [one-week path](docs/learn/path.md) is optional.
+- **Basics** (14 lessons): read a file, find an error, write text, formulas, tables, figures, numbers and citations.
+- **More tools** (8 lessons): regression tables, tables from Stata, R or Python, references, wide tables and your own commands.
+- **Special tasks** (8 lessons): proofs, slides, appendix, journal formats, replies to reviewers, diagrams, theses and writing together.
+- **[A project](course/project-0-overview.md)** in six steps: a complete paper on income and life expectancy. Two shorter exercises come with it.
+- **Pages to look things up**, and the [complete handbook](01_LaTeX_Handbooks/LaTeX_Beginner_Handbook.pdf) with 171 short sections.
 
 ## Resources
 
-[Website](https://ningzhanglab.github.io/LaTeX-for-Beginners/) · [Fix an error](docs/learn/troubleshooting.md) · [Setup](SETUP_GUIDE.md) · [Test PDF](00_Start_Here/LaTeX_Installation_Test.pdf) · [Two-page quick sheet](02_LaTeX_Cheat_Sheets/LaTeX_Quick_Sheet.pdf) · [12-page writing reference](02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.pdf)
+[Setup](SETUP_GUIDE.md) · [Test PDF](00_Start_Here/LaTeX_Installation_Test.pdf) · [Two-page quick sheet](02_LaTeX_Cheat_Sheets/LaTeX_Quick_Sheet.pdf) · [12-page writing reference](02_LaTeX_Cheat_Sheets/LaTeX_Paper_Writing_Cheat_Sheet.pdf)
 
 On GitHub, use **Code → Download ZIP** and unzip once. For Paper, copy the entire `03_LaTeX_Templates` folder including `references.bib` and `figures/example_figure.pdf`. The single .tex file is insufficient.
 
@@ -65,23 +69,23 @@ Read [SETUP_GUIDE.md](SETUP_GUIDE.md) for installation, compiler tests, missing 
 
 ## Run the website locally
 
-The site is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/). You need Python and `pdftoppm` (from poppler).
+The site is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/). You need Python.
 
 ```bash
 pip install -r requirements.txt
-python3 scripts/prepare_site.py   # copies PDFs, sources and ZIPs, builds thumbnails
+python3 scripts/prepare_site.py   # copies PDFs, sources and ZIPs
 mkdocs serve                      # http://127.0.0.1:8000
 ```
 
-Hand-written pages live in `docs/`. Edit the `.tex` sources, recompile the PDFs, and re-run `prepare_site.py`.
+The lessons are Markdown files in `course/`. `econ101.catalog.json` holds the title, address and place of each page. `scripts/make_lessons.py` turns them into web pages at the end of each build. The handbook and the pages about this project are in `docs/`.
 
 | You change | Then run | It updates |
 |---|---|---|
+| a formula inside a table of a lesson | `python3 scripts/make_lessons.py --formulas` | the pictures in `course/formulas/` |
+| the address of a page | add the old one to `course/old-addresses.json` | a page that sends readers to the new address |
 | the handbook `.tex` (and its PDF) | `python3 scripts/make_chapters.py` | `docs/learn/part-*.md` and `docs/learn/index.md` |
 | anything in `examples/` | `python3 scripts/check_examples.py --write` | the example PDFs and pictures |
 | a page or heading that is listed in `econ101.catalog.json` | `python3 scripts/check_catalog.py` after a build | nothing; it reports broken targets |
-
-`docs/assets/textbook.js` is generated by the Econ101 hub (`lesson/build.py`); do not edit it by hand. `docs/assets/course.js` holds this course's own search and navigation.
 
 ## License
 

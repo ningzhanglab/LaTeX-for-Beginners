@@ -2,7 +2,7 @@
 title: "Part 7. Showing Code and Referencing Things in Your Paper"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 7. Showing Code and Referencing Things in Your Paper
 

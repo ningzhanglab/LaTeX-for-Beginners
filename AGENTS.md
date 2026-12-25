@@ -13,6 +13,6 @@
 
 ## Course publishing
 
-Use `econ101.catalog.json` for course paths, levels and page order. The shared renderer resolves sidebar placement. Keep the existing group structure unless the owner explicitly authorizes a change.
+Lessons are Markdown files in `course/`; `scripts/make_lessons.py` turns them into pages. Use `econ101.catalog.json` for course paths, titles, addresses, levels and page order. The shared renderer resolves sidebar placement. Keep the existing group structure unless the owner explicitly authorizes a change.
 
 Run `python econ101.py` for the standalone template checks after a native build. Keep the archive in `design-system/` intact. Extract a temporary copy to read the library and `SPEC.md`. See [the standalone build](ECON101.md).

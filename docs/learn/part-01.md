@@ -2,7 +2,7 @@
 title: "Part 1. Start Here: How LaTeX Works"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 1. Start Here: How LaTeX Works
 
