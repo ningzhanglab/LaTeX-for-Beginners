@@ -2,7 +2,7 @@
 title: "Part 3. Math from Zero: Syntax You Will Reuse"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 3. Math from Zero: Syntax You Will Reuse
 

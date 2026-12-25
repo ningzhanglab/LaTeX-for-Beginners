@@ -53,9 +53,12 @@ with sync_playwright() as pw:
             if p.locator('#page-notes').count():
                 p.wait_for_selector('[data-widget=missing]')
         elif key=='latex':
-            p.goto(base+'learn/troubleshooting/')
-            p.locator("label:has([name=example][value='2'])").click()
-            assert p.locator("[data-example='2']").is_visible()
+            p.goto(base+'write-a-paragraph/')
+            exercise=p.locator('[data-fill]')
+            exercise.locator('input').nth(0).fill('\\%')
+            exercise.locator('input').nth(1).fill('\\&')
+            exercise.locator('.btn.main').click()
+            assert 'Right.' in exercise.locator('.fb').inner_text()
         p.close()
     browser.close()
 server.shutdown()

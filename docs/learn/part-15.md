@@ -2,7 +2,7 @@
 title: "Part 15. Quick Reference for Daily Use"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 15. Quick Reference for Daily Use
 

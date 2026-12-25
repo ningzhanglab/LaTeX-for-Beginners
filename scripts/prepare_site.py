@@ -8,19 +8,14 @@ Creates (all git-ignored):
   docs/files/...          copies of every .tex / .pdf / .bib / figure
   docs/files/templates/   one .zip per template (for Overleaf and download)
   docs/files/examples/    one .zip per teaching example
-  docs/assets/thumbs/     first-page PNG thumbnails of the template PDFs
-  docs/setup.md           SETUP_GUIDE.md rewritten for the site
 """
-import re
 import shutil
-import subprocess
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 FILES = DOCS / "files"
-THUMBS = DOCS / "assets" / "thumbs"
 SOURCE_DIRS = [
     "00_Start_Here",
     "01_LaTeX_Handbooks",
@@ -77,43 +72,6 @@ def make_example_zips():
             z.write(ROOT / "LICENSE", "LICENSE")
 
 
-def make_thumbs():
-    THUMBS.mkdir(parents=True, exist_ok=True)
-    tdir = ROOT / "03_LaTeX_Templates"
-    for key, (stem, _) in TEMPLATES.items():
-        subprocess.run(
-            ["pdftoppm", "-png", "-r", "70", "-f", "1", "-l", "1", "-singlefile",
-             str(tdir / f"{stem}.pdf"), str(THUMBS / key)],
-            check=True,
-        )
-
-
-CHOOSER = """
-!!! abstract "Which route should I take?"
-    | If you... | Choose |
-    |---|---|
-    | are brand new, use a managed computer, or collaborate online | **[Overleaf](https://www.overleaf.com/)** (Route A): no installation |
-    | prefer menus over typing LaTeX commands | **LyX** (Route B) |
-    | want to learn the real `.tex` source and keep files on your computer | **VS Code + LaTeX Workshop + TinyTeX** (Route C) |
-    | already use R, RStudio, or Quarto | **TinyTeX from R** (Route 1 under TinyTeX) |
-
-    Not sure? Start with Overleaf. You can switch later, because the `.tex` files are identical.
-
-When your setup works, compile the [installation test](files/00_Start_Here/LaTeX_Installation_Test.tex) and then open a [template](templates.md).
-
----
-"""
-
-
-def make_setup():
-    text = (ROOT / "SETUP_GUIDE.md").read_text()
-    # The site gives the page its own title; drop the first H1 and the Markdown-for-Beginners aside is kept.
-    text = re.sub(r"\A# .*\n", "", text, count=1)
-    text = text.replace("[course website](https://ningzhanglab.github.io/LaTeX-for-Beginners/templates/)",
-                        "[Templates](templates.md) page (each one has an *Open in Overleaf* button)")
-    (DOCS / "setup.md").write_text("# Setup Guide\n" + CHOOSER + text)
-
-
 def make_contributing():
     (DOCS / "about").mkdir(exist_ok=True)
     text = (ROOT / "CONTRIBUTING.md").read_text()
@@ -123,8 +81,6 @@ def make_contributing():
 if __name__ == "__main__":
     copy_sources()
     make_zips()
-    make_thumbs()
-    make_setup()
     make_example_zips()
     shutil.copy2(ROOT / "econ101.catalog.json", DOCS / "econ101.catalog.json")
     make_contributing()

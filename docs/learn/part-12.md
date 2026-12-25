@@ -2,7 +2,7 @@
 title: "Part 12. Appendices, Project Organization, and Reuse"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 12. Appendices, Project Organization, and Reuse
 

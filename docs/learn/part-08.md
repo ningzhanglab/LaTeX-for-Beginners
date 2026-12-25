@@ -2,7 +2,7 @@
 title: "Part 8. Tables: From First Table to Paper-Ready Table"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 8. Tables: From First Table to Paper-Ready Table
 

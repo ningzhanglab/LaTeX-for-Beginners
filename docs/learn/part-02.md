@@ -2,7 +2,7 @@
 title: "Part 2. Text, Punctuation, and Document Structure"
 ---
 
-[Learn](index.md) / Handbook
+[The handbook](index.md)
 
 # Part 2. Text, Punctuation, and Document Structure
 

@@ -11,7 +11,8 @@ Thank you for helping make this collection clearer for beginners. The most usefu
 1. Edit the `.tex` file, never only the PDF. A PDF in this repository is a reading copy.
 2. Recompile with `latexmk -pdf <file>.tex` from inside that file's folder and commit the new PDF with its source.
 3. Keep examples runnable with standard packages. If a new package is needed, say why in the pull request.
-4. Do not commit restricted data, confidential drafts, credentials, or personal information.
+4. For a lesson, edit its Markdown file in `course/`. Compile every example you change, and quote messages as LaTeX prints them.
+5. Do not commit restricted data, confidential drafts, credentials, or personal information.
 
 ## Checking your work
 
@@ -29,4 +30,4 @@ Run `python3 scripts/check_course.py --compile` after preparing the site to comp
 
 `python3 scripts/check_examples.py` compiles every file in `examples/`, including the ones that must fail with a stated message. Pull requests run it with a full TeX Live.
 
-After the strict build, `python3 scripts/check_pages.py` uses Playwright and a local Chrome installation. Review images are written to `previews/`. PR checks attach them as an artifact without publishing the site.
+After the strict build, `python3 scripts/check_pages.py` checks the catalog, every link and every earlier address. `python3 econ101.py --latest` then puts the pages into the template, and `python3 check_reader.py` opens them in a browser.
