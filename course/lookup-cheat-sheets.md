@@ -1,8 +1,8 @@
-# Cheat sheets
+# Cheat sheet (PDF)
 
 Two PDFs to print, or to keep open while you write.
 
-## Choose a sheet
+## Download the PDF
 
 | Sheet | Pages | Good for |
 | --- | --- | --- |
